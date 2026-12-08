@@ -6,7 +6,7 @@ A tamper-evident log explorer for developers and operators. Search for an event,
 
 ![LedgerLog’s live log explorer showing three signed events from the synthetic payment service](docs/screenshots/live.png)
 
-**Try it with a synthetic payment.** The demo signs a USD 50,000 payment, then changes the searchable amount to USD 5,000. LedgerLog flags the difference. Open the finding and you can see the original amount, the affected record, and the check that caught the change. [Jump to the walkthrough](#follow-a-synthetic-payment)
+**Try it with a synthetic payment in the demo.** The demo signs a USD 50,000 payment, then changes the searchable amount to USD 5,000. LedgerLog flags the difference. Open the finding and you can see the original amount, the affected record, and the check that caught the change. [Jump to the walkthrough](#follow-a-synthetic-payment)
 
 ## Table of contents
 
