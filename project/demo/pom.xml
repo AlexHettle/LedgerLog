@@ -1,0 +1,11 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-parent</artifactId><version>3.5.16</version><relativePath/></parent>
+  <groupId>io.ledgerlog</groupId><artifactId>demo-producer</artifactId><version>0.1.0</version>
+  <properties><java.version>21</java.version><sqlite-jdbc.version>3.50.3.0</sqlite-jdbc.version></properties>
+  <dependencies>
+    <dependency><groupId>io.ledgerlog</groupId><artifactId>producer-sdk</artifactId><version>0.1.0</version></dependency>
+    <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><scope>test</scope></dependency>
+  </dependencies>
+  <build><plugins><plugin><groupId>org.springframework.boot</groupId><artifactId>spring-boot-maven-plugin</artifactId></plugin></plugins></build>
+</project>

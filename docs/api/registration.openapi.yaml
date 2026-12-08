@@ -1,0 +1,420 @@
+openapi: 3.0.3
+info:
+  title: LedgerLog registration API
+  version: '1.0'
+servers:
+  - url: /api/v1
+security: [{ session: [] }]
+paths:
+  /auth/csrf:
+    get:
+      summary: Fetch a CSRF token
+      security: []
+      responses:
+        '200':
+          description: Success
+          content: { application/json: { schema: { $ref: '#/components/schemas/Csrf' } } }
+        default: { $ref: '#/components/responses/Error' }
+  /auth/login:
+    parameters:
+      - { $ref: '#/components/parameters/Csrf' }
+    post:
+      summary: Sign in using the CSRF session
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema: { $ref: '#/components/schemas/Login' }
+      responses:
+        '204':
+          description: Completed
+        default: { $ref: '#/components/responses/Error' }
+  /auth/logout:
+    parameters:
+      - { $ref: '#/components/parameters/Csrf' }
+    post:
+      summary: End the current session
+      responses:
+        '204':
+          description: Completed
+        default: { $ref: '#/components/responses/Error' }
+  /auth/me:
+    get:
+      summary: Inspect the current account
+      responses:
+        '200':
+          description: Success
+          content: { application/json: { schema: { $ref: '#/components/schemas/Session' } } }
+        default: { $ref: '#/components/responses/Error' }
+  /applications:
+    parameters:
+      - { $ref: '#/components/parameters/Org' }
+    get:
+      summary: List applications
+      responses:
+        '200':
+          description: Success
+          content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Application' } } } }
+        default: { $ref: '#/components/responses/Error' }
+    post:
+      summary: Register an application
+      parameters: [{ $ref: '#/components/parameters/Csrf' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AppInput' }
+      responses:
+        '201':
+          description: Created
+          content: { application/json: { schema: { $ref: '#/components/schemas/Application' } } }
+        default: { $ref: '#/components/responses/Error' }
+  /applications/{app}:
+    parameters:
+      - { $ref: '#/components/parameters/App' }
+      - { $ref: '#/components/parameters/Org' }
+    get:
+      summary: Inspect an application
+      responses:
+        '200':
+          description: Success
+          content: { application/json: { schema: { $ref: '#/components/schemas/Application' } } }
+        default: { $ref: '#/components/responses/Error' }
+    patch:
+      summary: Enable or disable ingestion
+      parameters: [{ $ref: '#/components/parameters/Csrf' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/State' }
+      responses:
+        '200':
+          description: Success
+          content: { application/json: { schema: { $ref: '#/components/schemas/Application' } } }
+        default: { $ref: '#/components/responses/Error' }
+  /applications/{app}/streams:
+    parameters:
+      - { $ref: '#/components/parameters/App' }
+      - { $ref: '#/components/parameters/Org' }
+    get:
+      summary: List streams and committed heads
+      responses:
+        '200':
+          description: Success
+          content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Stream' } } } }
+        default: { $ref: '#/components/responses/Error' }
+    post:
+      summary: Create a stream
+      parameters: [{ $ref: '#/components/parameters/Csrf' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/StreamInput' }
+      responses:
+        '201':
+          description: Created
+          content: { application/json: { schema: { $ref: '#/components/schemas/Stream' } } }
+        default: { $ref: '#/components/responses/Error' }
+  /applications/{app}/keys:
+    parameters:
+      - { $ref: '#/components/parameters/App' }
+      - { $ref: '#/components/parameters/Org' }
+    get:
+      summary: Read the latest verified grants
+      parameters: [{ $ref: '#/components/parameters/StreamName' }]
+      responses:
+        '200':
+          description: Success
+          content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/ProducerKey' } } } }
+        default: { $ref: '#/components/responses/Error' }
+    post:
+      summary: Register or rotate a signing key
+      parameters: [{ $ref: '#/components/parameters/Csrf' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { oneOf: [{ $ref: '#/components/schemas/FirstKey' }, { $ref: '#/components/schemas/Rotation' }] }
+      responses:
+        '200':
+          description: Success
+          content: { application/json: { schema: { $ref: '#/components/schemas/ProducerKey' } } }
+        '201':
+          description: Created
+          content: { application/json: { schema: { $ref: '#/components/schemas/ProducerKey' } } }
+        default: { $ref: '#/components/responses/Error' }
+  /applications/{app}/keys/{keyId}/revoke:
+    parameters:
+      - { $ref: '#/components/parameters/App' }
+      - { $ref: '#/components/parameters/Org' }
+      - { $ref: '#/components/parameters/Key' }
+    post:
+      summary: Revoke a signing key
+      parameters: [{ $ref: '#/components/parameters/Csrf' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Boundary' }
+      responses:
+        '200':
+          description: Success
+          content: { application/json: { schema: { $ref: '#/components/schemas/Revision' } } }
+        default: { $ref: '#/components/responses/Error' }
+  /applications/{app}/keys/revoke:
+    parameters:
+      - { $ref: '#/components/parameters/App' }
+      - { $ref: '#/components/parameters/Org' }
+      - { $ref: '#/components/parameters/KeyQuery' }
+    post:
+      summary: Revoke using a URL-encoded key ID
+      parameters: [{ $ref: '#/components/parameters/Csrf' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Boundary' }
+      responses:
+        '200':
+          description: Success
+          content: { application/json: { schema: { $ref: '#/components/schemas/Revision' } } }
+        default: { $ref: '#/components/responses/Error' }
+  /applications/{app}/key-registry:
+    parameters:
+      - { $ref: '#/components/parameters/App' }
+      - { $ref: '#/components/parameters/Org' }
+      - { $ref: '#/components/parameters/StreamName' }
+      - { $ref: '#/components/parameters/Version' }
+    get:
+      summary: Inspect a verified registry revision
+      responses:
+        '200':
+          description: Success
+          content: { application/json: { schema: { $ref: '#/components/schemas/Revision' } } }
+        default: { $ref: '#/components/responses/Error' }
+  /applications/{app}/credentials:
+    parameters:
+      - { $ref: '#/components/parameters/App' }
+      - { $ref: '#/components/parameters/Org' }
+    get:
+      summary: List credential metadata
+      responses:
+        '200':
+          description: Success
+          content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Credential' } } } }
+        default: { $ref: '#/components/responses/Error' }
+    post:
+      summary: Issue a token for selected streams
+      parameters: [{ $ref: '#/components/parameters/Csrf' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CredentialScope' }
+      responses:
+        '201':
+          description: Created
+          content: { application/json: { schema: { $ref: '#/components/schemas/Issued' } } }
+        default: { $ref: '#/components/responses/Error' }
+  /applications/{app}/credentials/{credential}/revoke:
+    parameters:
+      - { $ref: '#/components/parameters/App' }
+      - { $ref: '#/components/parameters/Org' }
+      - { $ref: '#/components/parameters/Credential' }
+    post:
+      summary: Revoke a producer credential
+      parameters: [{ $ref: '#/components/parameters/Csrf' }]
+      responses:
+        '204':
+          description: Completed
+        default: { $ref: '#/components/responses/Error' }
+  /streams/{stream}/head:
+    parameters:
+      - { $ref: '#/components/parameters/Stream' }
+    get:
+      summary: Read the committed producer head
+      security: [{ producer: [] }]
+      responses:
+        '200':
+          description: Success
+          content: { application/json: { schema: { $ref: '#/components/schemas/Head' } } }
+        default: { $ref: '#/components/responses/Error' }
+components:
+  securitySchemes:
+    session: { type: apiKey, in: cookie, name: JSESSIONID }
+    producer: { type: http, scheme: bearer }
+  parameters:
+    App: { name: app, in: path, required: true, schema: { type: string, format: uuid } }
+    Stream: { name: stream, in: path, required: true, schema: { type: string, format: uuid } }
+    Credential: { name: credential, in: path, required: true, schema: { type: string, format: uuid } }
+    Key: { name: keyId, in: path, required: true, schema: { type: string } }
+    KeyQuery: { name: keyId, in: query, required: true, schema: { type: string } }
+    Org: { name: X-Organization-Id, in: header, required: true, schema: { type: string } }
+    Csrf: { name: X-CSRF-TOKEN, in: header, required: true, schema: { type: string } }
+    StreamName: { name: streamId, in: query, required: true, schema: { type: string } }
+    Version: { name: version, in: query, required: false, schema: { type: integer, format: int64, minimum: 0, maximum: 9007199254740991 } }
+  responses:
+    Error:
+      description: Request failed. The registration guide lists the status codes.
+      content: { application/json: { schema: { $ref: '#/components/schemas/Problem' } } }
+  schemas:
+    Application:
+      type: object
+      additionalProperties: false
+      required: [id, applicationId, enabled]
+      properties:
+        id: { type: string, format: uuid }
+        applicationId: { type: string }
+        enabled: { type: boolean }
+    AppInput:
+      type: object
+      additionalProperties: false
+      required: [applicationId]
+      properties:
+        applicationId: { type: string }
+    State:
+      type: object
+      additionalProperties: false
+      required: [enabled]
+      properties:
+        enabled: { type: boolean }
+    StreamInput:
+      type: object
+      additionalProperties: false
+      required: [streamId]
+      properties:
+        streamId: { type: string }
+    Stream:
+      type: object
+      additionalProperties: false
+      required: [id, streamId, sequence, headHash]
+      properties:
+        id: { type: string, format: uuid }
+        streamId: { type: string }
+        sequence: { type: integer, format: int64, minimum: 0, maximum: 9007199254740991 }
+        headHash: { type: string }
+    Head:
+      type: object
+      additionalProperties: false
+      required: [streamId, sequence, headHash]
+      properties:
+        streamId: { type: string }
+        sequence: { type: integer, format: int64, minimum: 0, maximum: 9007199254740991 }
+        headHash: { type: string }
+    FirstKey:
+      type: object
+      additionalProperties: false
+      required: [streamId, keyId, publicKey]
+      properties:
+        streamId: { type: string }
+        keyId: { type: string }
+        publicKey: { type: string }
+    Rotation:
+      type: object
+      additionalProperties: false
+      required: [streamId, expectedVersion, expectedHead, keyId, publicKey]
+      properties:
+        streamId: { type: string }
+        expectedVersion: { type: integer, format: int64, minimum: 0, maximum: 9007199254740991 }
+        expectedHead: { type: integer, format: int64, minimum: 0, maximum: 9007199254740991 }
+        keyId: { type: string }
+        publicKey: { type: string }
+    Boundary:
+      type: object
+      additionalProperties: false
+      required: [streamId, expectedVersion, expectedHead]
+      properties:
+        streamId: { type: string }
+        expectedVersion: { type: integer, format: int64, minimum: 0, maximum: 9007199254740991 }
+        expectedHead: { type: integer, format: int64, minimum: 0, maximum: 9007199254740991 }
+    Grant:
+      type: object
+      additionalProperties: false
+      required: [keyId, publicKey, fromSequence, throughSequence, revoked]
+      properties:
+        keyId: { type: string }
+        publicKey: { type: string }
+        fromSequence: { type: integer, format: int64, minimum: 0, maximum: 9007199254740991 }
+        throughSequence: { type: integer, format: int64, nullable: true }
+        revoked: { type: boolean }
+    ProducerKey:
+      type: object
+      additionalProperties: false
+      required: [keyId, publicKey, fromSequence, throughSequence, revoked, manifestVersion, manifestDigest]
+      properties:
+        keyId: { type: string }
+        publicKey: { type: string }
+        fromSequence: { type: integer, format: int64, minimum: 0, maximum: 9007199254740991 }
+        throughSequence: { type: integer, format: int64, nullable: true }
+        revoked: { type: boolean }
+        manifestVersion: { type: integer, format: int64, minimum: 0, maximum: 9007199254740991 }
+        manifestDigest: { type: string }
+    Revision:
+      type: object
+      additionalProperties: false
+      required: [version, digest, keys]
+      properties:
+        version: { type: integer, format: int64, minimum: 0, maximum: 9007199254740991 }
+        digest: { type: string }
+        keys: { type: array, items: { $ref: '#/components/schemas/Grant' } }
+    CredentialScope:
+      type: object
+      additionalProperties: false
+      required: [streamIds]
+      properties:
+        streamIds: { type: array, minItems: 1, uniqueItems: true, items: { type: string } }
+    Issued:
+      type: object
+      additionalProperties: false
+      required: [id, streamIds, token]
+      properties:
+        id: { type: string, format: uuid }
+        streamIds: { type: array, minItems: 1, uniqueItems: true, items: { type: string } }
+        token: { type: string }
+    Credential:
+      type: object
+      additionalProperties: false
+      required: [id, streamIds, revoked]
+      properties:
+        id: { type: string, format: uuid }
+        streamIds: { type: array, minItems: 1, uniqueItems: true, items: { type: string } }
+        revoked: { type: boolean }
+    Csrf:
+      type: object
+      additionalProperties: false
+      required: [headerName, token]
+      properties:
+        headerName: { type: string }
+        token: { type: string }
+    Login:
+      type: object
+      additionalProperties: false
+      required: [username, password]
+      properties:
+        username: { type: string }
+        password: { type: string, format: password }
+    Session:
+      type: object
+      additionalProperties: false
+      required: [username, memberships]
+      properties:
+        username: { type: string }
+        memberships: { type: array, items: { $ref: '#/components/schemas/Membership' } }
+    Membership:
+      type: object
+      additionalProperties: false
+      required: [organizationId, role]
+      properties:
+        organizationId: { type: string }
+        role: { type: string, enum: [ADMIN, OPERATOR, VIEWER] }
+    Problem:
+      type: object
+      additionalProperties: false
+      required: [code, message, requestId]
+      properties:
+        code: { type: string }
+        message: { type: string }
+        requestId: { type: string, format: uuid }

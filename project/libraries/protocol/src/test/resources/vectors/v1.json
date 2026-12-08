@@ -1,0 +1,129 @@
+{
+  "publicKeys": {
+    "producer": "MCowBQYDK2VwAyEA11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=",
+    "checkpoint": "MCowBQYDK2VwAyEAG8mm/7iQJv99uSahDyf1h25QhtFPDkif7LABNDBCG0E=",
+    "registry": "MCowBQYDK2VwAyEAW2/VV/yRBsVRypewekHMlZSaiiFR483ga2hnMwNEoLU="
+  },
+  "first": {
+    "canonical": "{\"applicationId\":\"payments\",\"event\":\"PAYMENT_PROCESSED\",\"id\":\"01932fc8-1234-7000-8000-123456789abc\",\"keyId\":\"producer-1\",\"level\":\"INFO\",\"organizationId\":\"org-001\",\"payload\":{\"amount\":50000,\"currency\":\"USD\",\"tags\":[\"€\",{\"n\":1.25}]},\"previousHash\":\"GENESIS\",\"schemaVersion\":1,\"sequence\":1,\"streamId\":\"transactions\",\"timestamp\":\"2026-11-24T12:30:00.000Z\"}",
+    "signed": {
+      "schemaVersion": 1,
+      "organizationId": "org-001",
+      "applicationId": "payments",
+      "streamId": "transactions",
+      "timestamp": "2026-11-24T12:30:00.000Z",
+      "id": "01932fc8-1234-7000-8000-123456789abc",
+      "sequence": 1,
+      "level": "INFO",
+      "event": "PAYMENT_PROCESSED",
+      "payload": {
+        "amount": 50000,
+        "currency": "USD",
+        "tags": [
+          "€",
+          {
+            "n": 1.25
+          }
+        ]
+      },
+      "previousHash": "GENESIS",
+      "keyId": "producer-1",
+      "hash": "e4c52e953e7ccde892b7176dfab11e0b42a6532341c1d35d1f69062ab8569d16",
+      "signature": "M/7iOSQUglUkJ4rowdLtUm9XILOf42qOwrxdX2UIvakNZcMIg1GlTLKhQtudSlvhCIDIlXMOLojAH91gb+tQDw=="
+    }
+  },
+  "next": {
+    "canonical": "{\"applicationId\":\"payments\",\"event\":\"PAYMENT_PROCESSED\",\"id\":\"01932fc8-1234-7000-8000-123456789abd\",\"keyId\":\"producer-1\",\"level\":\"INFO\",\"organizationId\":\"org-001\",\"payload\":{\"amount\":50000,\"currency\":\"USD\",\"tags\":[\"€\",{\"n\":1.25}]},\"previousHash\":\"e4c52e953e7ccde892b7176dfab11e0b42a6532341c1d35d1f69062ab8569d16\",\"schemaVersion\":1,\"sequence\":2,\"streamId\":\"transactions\",\"timestamp\":\"2026-11-24T12:30:00.000Z\"}",
+    "signed": {
+      "schemaVersion": 1,
+      "organizationId": "org-001",
+      "applicationId": "payments",
+      "streamId": "transactions",
+      "timestamp": "2026-11-24T12:30:00.000Z",
+      "id": "01932fc8-1234-7000-8000-123456789abd",
+      "sequence": 2,
+      "level": "INFO",
+      "event": "PAYMENT_PROCESSED",
+      "payload": {
+        "amount": 50000,
+        "currency": "USD",
+        "tags": [
+          "€",
+          {
+            "n": 1.25
+          }
+        ]
+      },
+      "previousHash": "e4c52e953e7ccde892b7176dfab11e0b42a6532341c1d35d1f69062ab8569d16",
+      "keyId": "producer-1",
+      "hash": "f21bcac4b98fda06a3a6029cf3eb6cec383cd7ad56908b963fdd62e9585c3b01",
+      "signature": "Qd4yNRFr20AQMyigw4Zrkro+GnUyhCxUTdwFR7/awxbvmJ+fZ3GR9gekma2EExtRv+HTxi9vPF/8zMZNwWKwCA=="
+    }
+  },
+  "checkpoint": {
+    "canonical": "{\"applicationId\":\"payments\",\"keyId\":\"checkpoint-1\",\"latestHash\":\"f21bcac4b98fda06a3a6029cf3eb6cec383cd7ad56908b963fdd62e9585c3b01\",\"latestSequence\":2,\"organizationId\":\"org-001\",\"schemaVersion\":1,\"streamId\":\"transactions\",\"timestamp\":\"2026-11-24T12:30:00.000Z\",\"type\":\"STREAM_CHECKPOINT\"}",
+    "signed": {
+      "schemaVersion": 1,
+      "organizationId": "org-001",
+      "applicationId": "payments",
+      "streamId": "transactions",
+      "timestamp": "2026-11-24T12:30:00.000Z",
+      "type": "STREAM_CHECKPOINT",
+      "latestSequence": 2,
+      "latestHash": "f21bcac4b98fda06a3a6029cf3eb6cec383cd7ad56908b963fdd62e9585c3b01",
+      "keyId": "checkpoint-1",
+      "signature": "Jp/mpCEQMRqv4uvqDTpaK9NMcz+3esvtYnIL0aMvKZED5y6zp0k/iauPQ82771wrISRSntMBJNF1aHN/FTtLCg=="
+    }
+  },
+  "manifest": {
+    "canonical": "{\"applicationId\":\"payments\",\"keyId\":\"registry-1\",\"keys\":[{\"fromSequence\":1,\"keyId\":\"producer-1\",\"publicKey\":\"MCowBQYDK2VwAyEA11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=\",\"revoked\":false,\"throughSequence\":null}],\"organizationId\":\"org-001\",\"previousHash\":\"GENESIS\",\"previousVersion\":0,\"schemaVersion\":1,\"streamId\":\"transactions\",\"timestamp\":\"2026-11-24T12:30:00.000Z\",\"type\":\"TRUST_MANIFEST\",\"version\":1}",
+    "signed": {
+      "schemaVersion": 1,
+      "organizationId": "org-001",
+      "applicationId": "payments",
+      "streamId": "transactions",
+      "timestamp": "2026-11-24T12:30:00.000Z",
+      "type": "TRUST_MANIFEST",
+      "version": 1,
+      "previousVersion": 0,
+      "previousHash": "GENESIS",
+      "keyId": "registry-1",
+      "keys": [
+        {
+          "keyId": "producer-1",
+          "publicKey": "MCowBQYDK2VwAyEA11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=",
+          "fromSequence": 1,
+          "throughSequence": null,
+          "revoked": false
+        }
+      ],
+      "signature": "VbPEUfgC+8l3p9WApYE3XpT/sQboBUX7Ig/L3RI+etP/2ULR94knJCRbELpqQjoJ2w1QE0FmBUR60UCwTIybBw=="
+    }
+  },
+  "manifestDigest": "fee5ca37bcbd2b73519d692225b04c26a6ef8917c5f46591d162b4c47102dd6c",
+  "changedWithRecomputedHash": {
+    "schemaVersion": 1,
+    "organizationId": "org-001",
+    "applicationId": "payments",
+    "streamId": "transactions",
+    "timestamp": "2026-11-24T12:30:00.000Z",
+    "id": "01932fc8-1234-7000-8000-123456789abc",
+    "sequence": 1,
+    "level": "INFO",
+    "event": "PAYMENT_PROCESSED",
+    "payload": {
+      "amount": 5000,
+      "currency": "USD",
+      "tags": [
+        "€",
+        {
+          "n": 1.25
+        }
+      ]
+    },
+    "previousHash": "GENESIS",
+    "keyId": "producer-1",
+    "hash": "24d70be7af4c19b13bb4bc625c9c916e1ba1a780fe7260cb85c515d127ea44d2",
+    "signature": "M/7iOSQUglUkJ4rowdLtUm9XILOf42qOwrxdX2UIvakNZcMIg1GlTLKhQtudSlvhCIDIlXMOLojAH91gb+tQDw=="
+  }
+}

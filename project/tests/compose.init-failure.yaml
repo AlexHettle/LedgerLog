@@ -1,0 +1,4 @@
+# Optional negative control for the isolated Compose suite.
+services:
+  migrate:
+    command: ["--spring.datasource.url=jdbc:postgresql://127.0.0.1:1/unavailable?connectTimeout=1"]

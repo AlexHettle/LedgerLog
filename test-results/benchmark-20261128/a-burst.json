@@ -1,0 +1,48 @@
+{
+  "label": "a",
+  "mode": "burst",
+  "durationMs": 10006.280854,
+  "metrics": {
+    "burst_ms": {
+      "med": 37.9629575,
+      "p(95)": 1093.78945925,
+      "p(99)": 1582.1350271,
+      "max": 1741.635835,
+      "count": 456
+    },
+    "iteration_duration": {
+      "max": 9995.411456,
+      "count": 100,
+      "med": 8811.8765495,
+      "p(95)": 9917.57241295,
+      "p(99)": 9987.32946824
+    },
+    "completed_burst_streams": {
+      "count": 100,
+      "rate": 9.99372308843651
+    },
+    "iterations": {
+      "count": 100,
+      "rate": 9.99372308843651
+    },
+    "burst_records": {
+      "count": 800,
+      "rate": 79.94978470749209
+    },
+    "burst_completion_ms": {
+      "count": 100,
+      "med": 2812.5,
+      "p(95)": 3888.55,
+      "p(99)": 3987.07,
+      "max": 3994
+    },
+    "burst_http_errors": {
+      "rate": 35.577654194833976,
+      "count": 356
+    },
+    "invalid_results": {
+      "count": 0,
+      "rate": 0
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "backend": {
+    "io.ledgerlog.FoundationHealthTest": [
+      "instanceRoleUsesRegionalS3WithoutLocalCredentials",
+      "schemaRequiresTheMigratedDatabase",
+      "storageChecksTheConfiguredBucketAndReportsLostAccess"
+    ],
+    "io.ledgerlog.registration.AdminWorkflowTest": [
+      "verificationRequiresKnownInstallationAndIndependentIdentities",
+      "mismatchedWitnessInventoryAndRegistryPreventPublication",
+      "pendingCheckpointRequiresExactObjectReadbackBeforeRecovery",
+      "missingSourcesAndUnregisteredKeysHaveDistinctObservations",
+      "batchesCommitOnlyAnOrderedSuffixAndRollbackOnLateFailure",
+      "checkpointOutageAndRollbackOfAnObservedRegistryCannotCreateANewBaseline",
+      "checkpointReferencesMustMatchEveryProtectedField",
+      "checkpointsBindFullAndIncrementalRangesAndFlagRevokedHistoricalKeys",
+      "checksEveryStoredBoundaryAgainstSignedRecords",
+      "competingFirstKeysCannotBothActivate",
+      "competingRotationsActivateExactlyOneSuccessor",
+      "concurrentAppendDoesNotMoveTheCapturedSnapshotOrBlockIngestion",
+      "concurrentSubmissionsSerializeOneStreamAndLeaveOtherStreamsIndependent",
+      "credentialsRevealSecretOnceAndAuthorizeOnlyTheirAssignedStreams",
+      "detectsAlteredPayloadSignatureHashAndInteriorDeletion",
+      "disablingAnApplicationStopsNewRecordAuthorizationAndRetainsHistoricalTrust",
+      "enforcesSessionCsrfRoleAndOrganizationAtTheHttpBoundary",
+      "expiredFinalAttemptBecomesInconclusiveAndObsoleteHeartbeatsCannotReviveIt",
+      "expiredWorkerCannotFinalizeAndCheckpointUploadResumesIdempotently",
+      "finalizationRechecksTheSnapshotAndLaterFindings",
+      "fullScanRevisitsProjectionBeforeTheIncrementalAnchor",
+      "historicalScanDistinguishesBrokenLinksUnknownKeysAndOutOfRangeKeys",
+      "interruptedPublicationCanOnlyResumeWithTheOriginalGrant",
+      "interruptedRotationFailsClosedAndOnlyTheExactTransitionCanRecover",
+      "migratedApplicationsKeepTheirIdentityAndSignedHistory",
+      "mismatchedSignedIdentifiersAndNoncanonicalBytesFailVerification",
+      "missingOrInconsistentEvidenceNeverReplacesTheFirstKey",
+      "missingOrSubstitutedPinnedRootBlocksBootstrapOnAnExistingInstallation",
+      "missingRetainedVersionAndDatabaseKeySubstitutionFailClosed",
+      "rangeIndexMustAgreeWithTheSignedRegistry",
+      "recordStorageEnforcesScopedOwnershipSequenceAndEvidenceConstraints",
+      "registersAndReadsTheRetainedKeyAndPreservesGenesisOnRetry",
+      "rejectedSignedAlternativeAtAnOccupiedSequencePreservesConflictEvidence",
+      "retainedBoundaryDetectsTailTruncationAndDeletionOfTheEntireStream",
+      "retainedPlansReceiptsAndObjectBytesMustAgree",
+      "rotationAndRevocationSeparateNewRecordAuthorityFromHistoricalVerification",
+      "scheduledScansDetectProjectionDamageAndDeduplicateAcrossObservations",
+      "schedulerDiscoversStreamsDetectsDamageAndAvoidsDuplicateWindows",
+      "sdkRestartsAfterLostCommittedAcknowledgmentAndContinuesTheSameChain(Path)",
+      "signedIngestionValidatesEvidenceAndPersistsMatchingProjections",
+      "simultaneousWorkersClaimOnceAndShutdownReleasesTheLease",
+      "verificationControlsEnforceRolesAndPreserveEvidenceDuringInvestigation"
+    ],
+    "io.ledgerlog.registration.S3RegistryStoreTest": [
+      "discoversContiguousRevisionsAcrossAllPagesAndRejectsAmbiguousHistory",
+      "onlyAnEmptyVersionListingMeansUnregistered",
+      "readsTheExplicitRetainedVersion",
+      "usesConditionalCreationAndPropagatesStorageFailures"
+    ]
+  },
+  "registration-postgres": {
+    "io.ledgerlog.registration.PostgresRegistrationIT": [
+      "measureSearchIndexesOnTwelveThousandRecords",
+      "rolledBackJobProgressSendsNoLiveHintAndCommittedProgressNamesOnlyItsTenant",
+      "runtimeRoleCanAppendButCannotChangeSignedEvidenceOrOwnership",
+      "searchScopesCursorEvidenceAnalyticsAndSettings"
+    ]
+  },
+  "registration-stack": {
+    "io.ledgerlog.registration.RegistrationStackIT": [
+      "archiveRoundTripChecksColdAndHotBoundaries(Path)",
+      "registrationThroughNginxPublishesOneIndependentlyVerifiableFirstGrant",
+      "sdkSubmissionThroughNginxAdvancesThePersistedHead(Path)"
+    ]
+  },
+  "demo-producer": {
+    "io.ledgerlog.demo.DemoProducerTest": [
+      "demoRetainsItsKeyAndContinuesBothVerifiedStreamsAcrossProcesses"
+    ]
+  },
+  "libraries": {
+    "io.ledgerlog.archive.ArchiveBundleTest": [
+      "deterministicExportAndOfflineCli(Path)",
+      "missingReorderedAndForgedRecordsFailEvenWithNewContainerDigest",
+      "substitutedRegistryAndWrongCheckpointFailIndependently"
+    ],
+    "io.ledgerlog.crypto.CryptoVectorsTest": [
+      "rejectsInvalidWireObjects(String)[10]",
+      "rejectsInvalidWireObjects(String)[11]",
+      "rejectsInvalidWireObjects(String)[12]",
+      "rejectsInvalidWireObjects(String)[13]",
+      "rejectsInvalidWireObjects(String)[14]",
+      "rejectsInvalidWireObjects(String)[15]",
+      "rejectsInvalidWireObjects(String)[16]",
+      "rejectsInvalidWireObjects(String)[17]",
+      "rejectsInvalidWireObjects(String)[18]",
+      "rejectsInvalidWireObjects(String)[1]",
+      "rejectsInvalidWireObjects(String)[2]",
+      "rejectsInvalidWireObjects(String)[3]",
+      "rejectsInvalidWireObjects(String)[4]",
+      "rejectsInvalidWireObjects(String)[5]",
+      "rejectsInvalidWireObjects(String)[6]",
+      "rejectsInvalidWireObjects(String)[7]",
+      "rejectsInvalidWireObjects(String)[8]",
+      "rejectsInvalidWireObjects(String)[9]",
+      "rfc8032Section71TestOne",
+      "rfc8785SerializationExamples",
+      "sha256KnownAnswers",
+      "validatesEncodingAndNumericBoundaries"
+    ],
+    "io.ledgerlog.protocol.ProtocolTest": [
+      "alteredAmountRemainsInvalidEvenAfterRehashing",
+      "chainsOnlyValidRecordsFromTheExpectedStreamAndHead",
+      "checksManifestPredecessorAndCheckpointType",
+      "checksTrustHistoryAndRangeBoundaries",
+      "malformedInputAndUnusableStartingHeadsCannotAdvance",
+      "manifestsRequireAnIndependentReferenceAndPurposeSpecificRoot",
+      "matchesIndependentWireVectors(String, DocumentType)[1]",
+      "matchesIndependentWireVectors(String, DocumentType)[2]",
+      "matchesIndependentWireVectors(String, DocumentType)[3]",
+      "matchesIndependentWireVectors(String, DocumentType)[4]",
+      "rejectsMalformedRecords(Consumer)[10]",
+      "rejectsMalformedRecords(Consumer)[11]",
+      "rejectsMalformedRecords(Consumer)[12]",
+      "rejectsMalformedRecords(Consumer)[13]",
+      "rejectsMalformedRecords(Consumer)[14]",
+      "rejectsMalformedRecords(Consumer)[15]",
+      "rejectsMalformedRecords(Consumer)[16]",
+      "rejectsMalformedRecords(Consumer)[17]",
+      "rejectsMalformedRecords(Consumer)[18]",
+      "rejectsMalformedRecords(Consumer)[19]",
+      "rejectsMalformedRecords(Consumer)[1]",
+      "rejectsMalformedRecords(Consumer)[2]",
+      "rejectsMalformedRecords(Consumer)[3]",
+      "rejectsMalformedRecords(Consumer)[4]",
+      "rejectsMalformedRecords(Consumer)[5]",
+      "rejectsMalformedRecords(Consumer)[6]",
+      "rejectsMalformedRecords(Consumer)[7]",
+      "rejectsMalformedRecords(Consumer)[8]",
+      "rejectsMalformedRecords(Consumer)[9]",
+      "signingChecksFinalEncodedSizeAndOnlyAcceptsUnsignedInput",
+      "signsControlDocumentsAndBindsEveryField(String, DocumentType, long)[1]",
+      "signsControlDocumentsAndBindsEveryField(String, DocumentType, long)[2]"
+    ],
+    "io.ledgerlog.sdk.ProducerLoggerTest": [
+      "capacityAndInvalidPayloadDoNotAdvanceSequence",
+      "permanentFailureSurvivesRestartAndResumeSendsTheOriginalBytesInOrder",
+      "successfulHttpStatusWithTheWrongReceiptKeepsThePendingRecord"
+    ]
+  },
+  "frontend-tests": {
+    "src/health.test.ts": [
+      "interprets HTTP 200 with status UNKNOWN",
+      "interprets HTTP 200 with status UP",
+      "interprets HTTP 503 with status DOWN"
+    ]
+  },
+  "smoke": {
+    "test": [
+      "Nginx serves the application and its bundled JavaScript",
+      "proxied readiness reaches the migrated database and S3 bucket"
+    ]
+  },
+  "browser": {
+    "workspace.spec.ts": [
+      "register, deliver, reconnect, verify and investigate through the console"
+    ]
+  },
+  "lifecycle": {
+    "io.ledgerlog.registration.ProcessRecoveryIT": [
+      "migrationsProducerReplayWorkerTakeoverAndProtectedTail(Path)"
+    ]
+  }
+}

@@ -1,0 +1,142 @@
+x-backend: &backend
+  build:
+    context: .
+    dockerfile: backend/Dockerfile
+  mem_limit: 512m
+  stop_grace_period: 20s
+
+x-runtime: &runtime
+  <<: *backend
+  depends_on:
+    migrate: {condition: service_completed_successfully}
+    storage-init: {condition: service_completed_successfully}
+  volumes:
+    - db-runtime:/run/db:ro
+    - s3-runtime:/run/storage:ro
+  healthcheck:
+    test: ["CMD", "curl", "-fsS", "--max-time", "7", "http://127.0.0.1:8080/api/v1/health"]
+    interval: 10s
+    timeout: 8s
+    retries: 10
+    start_period: 25s
+
+services:
+  credentials-init:
+    image: busybox:1.37.0
+    command: ["sh", "/scripts/credentials.sh"]
+    volumes:
+      - ./infrastructure/local/credentials.sh:/scripts/credentials.sh:ro
+      - db-owner:/secrets/db-owner
+      - db-runtime:/secrets/db-runtime
+      - s3-owner:/secrets/s3-owner
+      - s3-runtime:/secrets/s3-runtime
+      - s3-registration:/secrets/s3-registration
+      - bootstrap:/secrets/bootstrap
+      - registry:/secrets/registry
+      - registry-root:/secrets/registry-root
+      - checkpoint:/secrets/checkpoint
+      - witness:/secrets/witness
+      - archive-witness:/secrets/archive-witness
+      - s3-worker:/secrets/s3-worker
+
+  postgres:
+    image: postgres:17.9-bookworm
+    mem_limit: 384m
+    depends_on:
+      credentials-init: {condition: service_completed_successfully}
+    environment:
+      POSTGRES_DB: ledgerlog
+      POSTGRES_USER: ledgerlog_owner
+      POSTGRES_PASSWORD_FILE: /run/owner/spring.datasource.password
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - db-owner:/run/owner:ro
+      - db-runtime:/run/db:ro
+      - ./infrastructure/local/postgres-init.sh:/docker-entrypoint-initdb.d/10-runtime.sh:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "ledgerlog_owner", "-d", "ledgerlog"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  minio:
+    build: {context: ., dockerfile: infrastructure/local/minio.Dockerfile, target: minio}
+    command: ["server", "/data"]
+    mem_limit: 512m
+    depends_on:
+      credentials-init: {condition: service_completed_successfully}
+    environment:
+      MINIO_ROOT_USER: ledgerlog-owner
+      MINIO_ROOT_PASSWORD_FILE: /run/owner/password
+      MINIO_BROWSER: "off"
+    volumes:
+      - objects:/data
+      - s3-owner:/run/owner:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9000/minio/health/ready"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  storage-init:
+    build: {context: ., dockerfile: infrastructure/local/minio.Dockerfile, target: runtime}
+    depends_on:
+      minio: {condition: service_healthy}
+    entrypoint: ["/bin/sh", "/scripts/storage-init.sh"]
+    environment:
+      S3_BUCKET: ledgerlog-trust
+      MC_CONFIG_DIR: /tmp/mc
+    tmpfs: [/tmp]
+    volumes:
+      - ./infrastructure/local/storage-init.sh:/scripts/storage-init.sh:ro
+      - s3-owner:/run/owner:ro
+      - s3-runtime:/run/storage:ro
+      - s3-registration:/run/registration:ro
+      - s3-worker:/run/worker-storage:ro
+
+  migrate:
+    <<: *backend
+    environment: {SPRING_PROFILES_ACTIVE: migrate, DB_USER: ledgerlog_owner}
+    depends_on:
+      postgres: {condition: service_healthy}
+    volumes:
+      - db-owner:/run/db:ro
+      - bootstrap:/run/bootstrap:ro
+      - registry:/run/registry
+      - registry-root:/run/registry-root
+      - checkpoint:/run/checkpoint
+      - witness:/run/witness
+
+  api:
+    <<: *runtime
+    environment: {SPRING_PROFILES_ACTIVE: api, DB_USER: ledgerlog_app, S3_ACCESS_KEY: ledgerlog-registration, ARCHIVES_ENABLED: "true"}
+    volumes:
+      - db-runtime:/run/db:ro
+      - s3-registration:/run/storage:ro
+      - witness:/run/witness:ro
+      - archive-witness:/run/archive-receipts
+      - registry:/run/registry:ro
+      - registry-root:/run/registry-root:ro
+
+  worker:
+    <<: *runtime
+    environment: {SPRING_PROFILES_ACTIVE: worker, DB_USER: ledgerlog_app, S3_ACCESS_KEY: ledgerlog-worker}
+    volumes:
+      - db-runtime:/run/db:ro
+      - s3-worker:/run/storage:ro
+      - checkpoint:/run/checkpoint:ro
+      - registry-root:/run/registry-root:ro
+      - witness:/run/witness
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    mem_limit: 192m
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/api/v1/health"]
+      interval: 10s
+      timeout: 8s
+      retries: 10

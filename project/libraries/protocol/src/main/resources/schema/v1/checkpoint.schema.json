@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Signed stream checkpoint v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "organizationId",
+    "applicationId",
+    "streamId",
+    "keyId",
+    "timestamp",
+    "signature",
+    "type",
+    "latestSequence",
+    "latestHash"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "organizationId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "applicationId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "streamId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "keyId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "timestamp": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "signature": {
+      "$ref": "common.schema.json#/$defs/signature"
+    },
+    "type": {
+      "const": "STREAM_CHECKPOINT"
+    },
+    "latestSequence": {
+      "$ref": "common.schema.json#/$defs/positive"
+    },
+    "latestHash": {
+      "$ref": "common.schema.json#/$defs/hash"
+    }
+  }
+}

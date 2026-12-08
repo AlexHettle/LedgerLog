@@ -1,0 +1,7 @@
+# ADR 002 · Signed wire protocol and independent key resolution
+
+Both producer and verifier need one definition of signed bytes. The Java 21 crypto module uses standard JCA implementations of SHA-256 and pure Ed25519, and version 1.1 of the upstream Java JSON Canonicalization implementation. Jackson validates raw input before JCS serialization. This preserves evidence of duplicate names, invalid Unicode and excessive numeric precision that a permissive tree parser could discard. [JCS implementation](https://github.com/erdtman/java-json-canonicalization)
+
+The protocol module owns versioned schemas and validates the whole envelope, including the type and stream identifiers. Separate document purposes allow the caller to select distinct trust roots. A registry manifest covers one stream, and its independently stored digest identifies its complete canonical signed envelope. Sequence and version boundaries are explicit in the API. JSON control documents use a reversible initial size limit of 1 MiB and all documents use a nesting limit of 128.
+
+Alternatives considered included reconstructing a record from searchable database columns, signing a hexadecimal SHA-256 string, and deriving key authority from the submitted document. Those choices would change the specified signed evidence or allow the data under inspection to select its own authority. Published primitive vectors and separately generated wire fixtures test the selected design.

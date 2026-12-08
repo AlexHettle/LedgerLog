@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <title>LedgerLog</title>
+  <path fill="#8be6b4" d="M7 0h23l10 10v23a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7Z"/>
+  <path fill="#104333" d="m7 13 6-4v18h15l-5 6H7Z"/>
+  <path fill="#104333" d="m17 9 6-4v13h12l-5 6H17Z"/>
+</svg>

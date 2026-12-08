@@ -1,0 +1,37 @@
+# Dependencies and generated build output
+node_modules/
+target/
+dist/
+build/
+.vite/
+*.tsbuildinfo
+__pycache__/
+*.pyc
+/releases/
+
+# The three Windows launchers ship with the source.
+*.exe
+!/Build LedgerLog.exe
+!/Run LedgerLog.exe
+!/Test LedgerLog.exe
+
+# Publish benchmark data and summaries from saved and newly generated runs.
+# Other test runs, release snapshots, and Docker image bundles stay local.
+/test-results/*
+!/test-results/benchmark-*/
+!/test-results/ledgerlog-bench-*/
+/test-results/*/*
+!/test-results/*/*.json
+!/test-results/*/*.ndjson
+!/test-results/*/measurements.md
+!/test-results/*/maven-summary.txt
+!/test-results/*/workload-status.txt
+
+# Local test output and configuration
+*.log
+browser-results/
+playwright-report/
+coverage/
+.env
+.env.*
+!.env.example

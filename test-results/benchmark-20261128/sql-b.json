@@ -1,0 +1,495 @@
+{
+  "statements": [
+    {
+      "statement": "insert into log_records(id, organization_id, application_pk, stream_pk, sequence_no, canonical_bytes, signature, record_hash, previous_hash, key_id, source_time, level, event, payl",
+      "calls": 7148,
+      "rows": 228736,
+      "total_ms": 101644.1,
+      "shared_blks_hit": 8100092,
+      "shared_blks_read": 79621
+    },
+    {
+      "statement": "insert into log_records(id, organization_id, application_pk, stream_pk, sequence_no, canonical_bytes, signature, record_hash, previous_hash, key_id, source_time, level, event, payl",
+      "calls": 26011,
+      "rows": 26011,
+      "total_ms": 28600.01,
+      "shared_blks_hit": 927402,
+      "shared_blks_read": 15998
+    },
+    {
+      "statement": "select verifier,revoked from producer_credentials where id=$1 for share",
+      "calls": 33259,
+      "rows": 33259,
+      "total_ms": 2303.61,
+      "shared_blks_hit": 99777,
+      "shared_blks_read": 0
+    },
+    {
+      "statement": "select ra1_0.id,ra1_0.application_id,ra1_0.enabled,ra1_0.organization_id from applications ra1_0 where ra1_0.id=$1 and ra1_0.organization_id=$2 and ra1_0.enabled=$3 for share",
+      "calls": 33259,
+      "rows": 33259,
+      "total_ms": 1910.67,
+      "shared_blks_hit": 99777,
+      "shared_blks_read": 0
+    },
+    {
+      "statement": "select sequence_no,head_hash from stream_heads where stream_pk=$1 for update",
+      "calls": 33259,
+      "rows": 33259,
+      "total_ms": 1790.58,
+      "shared_blks_hit": 134222,
+      "shared_blks_read": 0
+    },
+    {
+      "statement": "insert into log_records(id, organization_id, application_pk, stream_pk, sequence_no, canonical_bytes, signature, record_hash, previous_hash, key_id, source_time, level, event, payl",
+      "calls": 100,
+      "rows": 800,
+      "total_ms": 483.29,
+      "shared_blks_hit": 27546,
+      "shared_blks_read": 277
+    },
+    {
+      "statement": "select id from verification_jobs where (state in ('PENDING','RETRYING') and due_ms<=$1) or (state='RUNNING' and lease_ms<=$2) order by due_ms,created_ms,id limit 1 for update skip ",
+      "calls": 653,
+      "rows": 0,
+      "total_ms": 68.37,
+      "shared_blks_hit": 3489,
+      "shared_blks_read": 0
+    }
+  ],
+  "occupancy": [
+    {
+      "stream_id": "batch-1",
+      "sequence_no": 114368
+    },
+    {
+      "stream_id": "batch-2",
+      "sequence_no": 114368
+    },
+    {
+      "stream_id": "burst-1",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-10",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-100",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-11",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-12",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-13",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-14",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-15",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-16",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-17",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-18",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-19",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-2",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-20",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-21",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-22",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-23",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-24",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-25",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-26",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-27",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-28",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-29",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-3",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-30",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-31",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-32",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-33",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-34",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-35",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-36",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-37",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-38",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-39",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-4",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-40",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-41",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-42",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-43",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-44",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-45",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-46",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-47",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-48",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-49",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-5",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-50",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-51",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-52",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-53",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-54",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-55",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-56",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-57",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-58",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-59",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-6",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-60",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-61",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-62",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-63",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-64",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-65",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-66",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-67",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-68",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-69",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-7",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-70",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-71",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-72",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-73",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-74",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-75",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-76",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-77",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-78",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-79",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-8",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-80",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-81",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-82",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-83",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-84",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-85",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-86",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-87",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-88",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-89",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-9",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-90",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-91",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-92",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-93",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-94",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-95",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-96",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-97",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-98",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "burst-99",
+      "sequence_no": 8
+    },
+    {
+      "stream_id": "single-1",
+      "sequence_no": 13011
+    },
+    {
+      "stream_id": "single-2",
+      "sequence_no": 13000
+    }
+  ],
+  "persisted": [
+    {
+      "kind": "batch",
+      "records": 228736,
+      "streams": 2
+    },
+    {
+      "kind": "burst",
+      "records": 800,
+      "streams": 100
+    },
+    {
+      "kind": "single",
+      "records": 26011,
+      "streams": 2
+    }
+  ]
+}

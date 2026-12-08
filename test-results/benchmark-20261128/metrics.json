@@ -1,0 +1,476 @@
+{
+  "rows": [
+    {
+      "label": "a",
+      "kind": "single",
+      "count": 26021,
+      "rate": 43.359056450529565,
+      "p50": 36.364635,
+      "p95": 79.227519,
+      "p99": 122.1496346,
+      "errors": 0
+    },
+    {
+      "label": "a",
+      "kind": "batch",
+      "count": 216800,
+      "rate": 361.25604083143656,
+      "p50": 148.025763,
+      "p95": 264.6848669,
+      "p99": 409.0303312200001,
+      "errors": 0
+    },
+    {
+      "label": "a",
+      "kind": "burst",
+      "count": 800,
+      "rate": 79.94978470749209,
+      "p50": 37.9629575,
+      "p95": 1093.78945925,
+      "p99": 1582.1350271,
+      "errors": 356
+    },
+    {
+      "label": "a",
+      "kind": "browse",
+      "count": 40,
+      "rate": 6.317767236086848,
+      "p50": 42.882521999999994,
+      "p95": 1105.517683,
+      "p99": 1109.64009256,
+      "errors": 0
+    },
+    {
+      "label": "a",
+      "kind": "text",
+      "count": 40,
+      "rate": 6.317767236086848,
+      "p50": 37.2490255,
+      "p95": 1237.7636562500002,
+      "p99": 1256.72075618,
+      "errors": 0
+    },
+    {
+      "label": "a",
+      "kind": "payload",
+      "count": 40,
+      "rate": 6.317767236086848,
+      "p50": 37.751341,
+      "p95": 381.90515369999997,
+      "p99": 391.98356785,
+      "errors": 0
+    },
+    {
+      "label": "a",
+      "kind": "verify",
+      "count": 100000,
+      "rate": 550.0822372944756,
+      "p50": 181791,
+      "p95": 181791,
+      "p99": 181791,
+      "errors": 0
+    },
+    {
+      "label": "b",
+      "kind": "single",
+      "count": 26011,
+      "rate": 43.34825315486464,
+      "p50": 37.443347,
+      "p95": 75.4686145,
+      "p99": 107.22133390000037,
+      "errors": 0
+    },
+    {
+      "label": "b",
+      "kind": "batch",
+      "count": 228736,
+      "rate": 381.1966488651385,
+      "p50": 141.9069275,
+      "p95": 239.88932339999994,
+      "p99": 358.1066096999995,
+      "errors": 0
+    },
+    {
+      "label": "b",
+      "kind": "burst",
+      "count": 800,
+      "rate": 103.68951664673249,
+      "p50": 44.988829,
+      "p95": 286.69722220000006,
+      "p99": 354.98913895999993,
+      "errors": 175
+    },
+    {
+      "label": "b",
+      "kind": "browse",
+      "count": 40,
+      "rate": 6.688098667700482,
+      "p50": 70.75895349999999,
+      "p95": 3017.0325009499998,
+      "p99": 3023.25536021,
+      "errors": 0
+    },
+    {
+      "label": "b",
+      "kind": "text",
+      "count": 40,
+      "rate": 6.688098667700482,
+      "p50": 33.5946625,
+      "p95": 783.0359245999999,
+      "p99": 784.33653688,
+      "errors": 0
+    },
+    {
+      "label": "b",
+      "kind": "payload",
+      "count": 40,
+      "rate": 6.688098667700482,
+      "p50": 38.901311,
+      "p95": 285.71796754999997,
+      "p99": 287.06937739,
+      "errors": 0
+    },
+    {
+      "label": "b",
+      "kind": "verify",
+      "count": 100000,
+      "rate": 616.2948354492789,
+      "p50": 162260,
+      "p95": 162260,
+      "p99": 162260,
+      "errors": 0
+    }
+  ],
+  "aggregate": {
+    "a-sustained k6": {
+      "count": 70,
+      "sum": 1993.4699999999998,
+      "max": 37.04,
+      "memory": 27.96
+    },
+    "a-sustained fixtures": {
+      "count": 70,
+      "sum": 979.5899999999997,
+      "max": 19.11,
+      "memory": 26.66
+    },
+    "a-sustained api": {
+      "count": 70,
+      "sum": 18655.21,
+      "max": 447.18,
+      "memory": 505.4
+    },
+    "a-sustained frontend": {
+      "count": 70,
+      "sum": 698.5700000000002,
+      "max": 23.69,
+      "memory": 15.89
+    },
+    "a-sustained worker": {
+      "count": 70,
+      "sum": 282.9300000000001,
+      "max": 21.76,
+      "memory": 294.8
+    },
+    "a-sustained postgres": {
+      "count": 70,
+      "sum": 5320.18,
+      "max": 139.26,
+      "memory": 277.3
+    },
+    "a-sustained minio": {
+      "count": 70,
+      "sum": 4473.520000000001,
+      "max": 98.55,
+      "memory": 303.5
+    },
+    "a-burst k6": {
+      "count": 1,
+      "sum": 39.38,
+      "max": 39.38,
+      "memory": 55.52
+    },
+    "a-burst fixtures": {
+      "count": 1,
+      "sum": 0,
+      "max": 0,
+      "memory": 25.62
+    },
+    "a-burst api": {
+      "count": 1,
+      "sum": 376.66,
+      "max": 376.66,
+      "memory": 467.1
+    },
+    "a-burst frontend": {
+      "count": 1,
+      "sum": 17.14,
+      "max": 17.14,
+      "memory": 13.96
+    },
+    "a-burst worker": {
+      "count": 1,
+      "sum": 3.84,
+      "max": 3.84,
+      "memory": 294.1
+    },
+    "a-burst postgres": {
+      "count": 1,
+      "sum": 112.63,
+      "max": 112.63,
+      "memory": 209.1
+    },
+    "a-burst minio": {
+      "count": 1,
+      "sum": 60.32,
+      "max": 60.32,
+      "memory": 294.8
+    },
+    "a-search k6": {
+      "count": 1,
+      "sum": 3.66,
+      "max": 3.66,
+      "memory": 12.6
+    },
+    "a-search fixtures": {
+      "count": 1,
+      "sum": 0,
+      "max": 0,
+      "memory": 25.61
+    },
+    "a-search api": {
+      "count": 1,
+      "sum": 149.39,
+      "max": 149.39,
+      "memory": 495.4
+    },
+    "a-search frontend": {
+      "count": 1,
+      "sum": 0.33,
+      "max": 0.33,
+      "memory": 13.44
+    },
+    "a-search worker": {
+      "count": 1,
+      "sum": 2.05,
+      "max": 2.05,
+      "memory": 295.1
+    },
+    "a-search postgres": {
+      "count": 1,
+      "sum": 9.18,
+      "max": 9.18,
+      "memory": 226.8
+    },
+    "a-search minio": {
+      "count": 1,
+      "sum": 10.58,
+      "max": 10.58,
+      "memory": 293.5
+    },
+    "a-verify k6": {
+      "count": 23,
+      "sum": 37.13999999999999,
+      "max": 2.47,
+      "memory": 12.07
+    },
+    "a-verify fixtures": {
+      "count": 23,
+      "sum": 0.02,
+      "max": 0.02,
+      "memory": 25.71
+    },
+    "a-verify api": {
+      "count": 23,
+      "sum": 80.24,
+      "max": 12.41,
+      "memory": 506.2
+    },
+    "a-verify frontend": {
+      "count": 23,
+      "sum": 25.439999999999998,
+      "max": 10.4,
+      "memory": 13.39
+    },
+    "a-verify worker": {
+      "count": 23,
+      "sum": 2653.39,
+      "max": 227.43,
+      "memory": 308
+    },
+    "a-verify postgres": {
+      "count": 23,
+      "sum": 172.89000000000004,
+      "max": 24.59,
+      "memory": 234.6
+    },
+    "a-verify minio": {
+      "count": 23,
+      "sum": 58.49,
+      "max": 13.72,
+      "memory": 293.7
+    },
+    "b-sustained k6": {
+      "count": 69,
+      "sum": 2064.38,
+      "max": 35.83,
+      "memory": 26.84
+    },
+    "b-sustained fixtures": {
+      "count": 69,
+      "sum": 1017.68,
+      "max": 17.68,
+      "memory": 35.08
+    },
+    "b-sustained api": {
+      "count": 69,
+      "sum": 19448.649999999994,
+      "max": 460.18,
+      "memory": 510.7
+    },
+    "b-sustained frontend": {
+      "count": 69,
+      "sum": 688.4800000000001,
+      "max": 24.18,
+      "memory": 17.24
+    },
+    "b-sustained worker": {
+      "count": 69,
+      "sum": 335.24,
+      "max": 21.73,
+      "memory": 310.7
+    },
+    "b-sustained postgres": {
+      "count": 69,
+      "sum": 4486.150000000001,
+      "max": 187.99,
+      "memory": 303.2
+    },
+    "b-sustained minio": {
+      "count": 69,
+      "sum": 4603.1900000000005,
+      "max": 99.93,
+      "memory": 305.8
+    },
+    "b-burst k6": {
+      "count": 1,
+      "sum": 0.94,
+      "max": 0.94,
+      "memory": 42.25
+    },
+    "b-burst fixtures": {
+      "count": 1,
+      "sum": 0,
+      "max": 0,
+      "memory": 34.53
+    },
+    "b-burst api": {
+      "count": 1,
+      "sum": 0.32,
+      "max": 0.32,
+      "memory": 483.9
+    },
+    "b-burst frontend": {
+      "count": 1,
+      "sum": 0.02,
+      "max": 0.02,
+      "memory": 11.46
+    },
+    "b-burst worker": {
+      "count": 1,
+      "sum": 1.45,
+      "max": 1.45,
+      "memory": 307.7
+    },
+    "b-burst postgres": {
+      "count": 1,
+      "sum": 0.87,
+      "max": 0.87,
+      "memory": 267.9
+    },
+    "b-burst minio": {
+      "count": 1,
+      "sum": 6.4,
+      "max": 6.4,
+      "memory": 293.9
+    },
+    "b-verify k6": {
+      "count": 21,
+      "sum": 30.010000000000005,
+      "max": 2.32,
+      "memory": 12
+    },
+    "b-verify fixtures": {
+      "count": 21,
+      "sum": 0,
+      "max": 0,
+      "memory": 34.16
+    },
+    "b-verify api": {
+      "count": 21,
+      "sum": 50.03000000000001,
+      "max": 15.98,
+      "memory": 507.1
+    },
+    "b-verify frontend": {
+      "count": 21,
+      "sum": 13.83,
+      "max": 5.39,
+      "memory": 12.98
+    },
+    "b-verify worker": {
+      "count": 21,
+      "sum": 2035.8200000000002,
+      "max": 109.19,
+      "memory": 315.5
+    },
+    "b-verify postgres": {
+      "count": 21,
+      "sum": 173.6,
+      "max": 17.02,
+      "memory": 278.6
+    },
+    "b-verify minio": {
+      "count": 21,
+      "sum": 55.419999999999995,
+      "max": 16.15,
+      "memory": 296.7
+    },
+    "b-recovery api": {
+      "count": 27,
+      "sum": 121.11,
+      "max": 12.31,
+      "memory": 325.3
+    },
+    "b-recovery fixtures": {
+      "count": 27,
+      "sum": 42.37999999999999,
+      "max": 2.9,
+      "memory": 58.52
+    },
+    "b-recovery frontend": {
+      "count": 27,
+      "sum": 30.450000000000006,
+      "max": 8.88,
+      "memory": 13.07
+    },
+    "b-recovery worker": {
+      "count": 27,
+      "sum": 3301.88,
+      "max": 276.04,
+      "memory": 316.1
+    },
+    "b-recovery postgres": {
+      "count": 27,
+      "sum": 251.77,
+      "max": 27.17,
+      "memory": 185.6
+    },
+    "b-recovery minio": {
+      "count": 27,
+      "sum": 52.01,
+      "max": 10.25,
+      "memory": 74.84
+    }
+  }
+}

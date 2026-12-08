@@ -1,0 +1,39 @@
+{
+  "events": {
+    "jdk.ThreadPark": {
+      "count": 124887,
+      "categories": {
+        "canonicalization": 3,
+        "pool": 29
+      }
+    },
+    "jdk.ExecutionSample": {
+      "count": 60740,
+      "categories": {
+        "canonicalization": 9156,
+        "applicationLock": 711,
+        "socket": 341,
+        "signature": 44758,
+        "jdbcBatch": 139,
+        "pool": 51
+      }
+    }
+  },
+  "topLeafFrames": {
+    "sun.security.util.math.intpoly.IntegerPolynomial25519.mult(long[], long[], long[])": 17097,
+    "sun.security.util.math.intpoly.IntegerPolynomial25519.carryReduce(long[], long, long, long, long, long, long, long, long, long, long, long, long, long, long, long, long, long, long, long)": 9985,
+    "sun.security.util.math.intpoly.IntegerPolynomial$MutableElement.setProduct(IntegerModuloP)": 6029,
+    "sun.security.util.math.intpoly.IntegerPolynomial25519.square(long[], long[])": 3227,
+    "sun.security.util.math.intpoly.IntegerPolynomial25519.carryReduce(long[], long, long, long, long, long, long, long, long, long, long)": 1715,
+    "sun.security.util.math.intpoly.IntegerPolynomial.conditionalAssign(int, long[], long[])": 1275,
+    "sun.security.util.math.intpoly.IntegerPolynomial$MutableElement.setSquare()": 1086,
+    "sun.security.util.math.intpoly.IntegerPolynomial25519.reduce(long[])": 1021,
+    "java.util.HashMap.getNode(Object)": 764,
+    "sun.security.ec.ed.Ed25519Operations.setSum(MutablePoint, MutablePoint, MutableIntegerModuloP, MutableIntegerModuloP, MutableIntegerModuloP)": 677,
+    "java.lang.AbstractStringBuilder.ensureCapacityInternal(int)": 561,
+    "java.util.concurrent.ConcurrentHashMap.get(Object)": 498,
+    "java.util.HashMap.putVal(int, Object, Object, boolean, boolean)": 470,
+    "java.lang.AbstractStringBuilder.append(char)": 376,
+    "java.lang.ThreadLocal$ThreadLocalMap.getEntry(ThreadLocal)": 315
+  }
+}

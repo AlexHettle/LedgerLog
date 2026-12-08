@@ -1,0 +1,23 @@
+[
+  {
+    "records": 10000,
+    "streams": 1,
+    "sha256": "7696d13b4cd5a35465cff955848ec1bdc251754460783b3418b5f6d3bfd72099",
+    "meanWireBytes": 1035.7698,
+    "relationBytes": 31080448
+  },
+  {
+    "records": 100000,
+    "streams": 1,
+    "sha256": "335f66c0f694f171023e96490c9e0c04560f832fff2b441e6f5ecc9364b46c79",
+    "meanWireBytes": 1036.7773,
+    "relationBytes": 268664832
+  },
+  {
+    "records": 1000000,
+    "streams": 101,
+    "sha256": "e0e1f504e7f0d111ef7d713d008547ccef270519c117a1726e55e2110055e367",
+    "meanWireBytes": 1036.66873,
+    "relationBytes": 2503581696
+  }
+]

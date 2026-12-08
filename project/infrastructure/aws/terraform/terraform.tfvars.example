@@ -1,0 +1,15 @@
+# Copy into a private working directory and replace the fixture values before planning.
+account_id     = "000000000000"
+region         = "us-east-1"
+zones          = ["us-east-1a", "us-east-1b"]
+access_cidr    = "192.0.2.1/32"
+name           = "ledgerlog"
+ami            = "ami-REPLACE_WITH_REGION_UBUNTU_2404_AMD64_ID"
+key_name       = "REPLACE_WITH_EXISTING_EC2_KEY_NAME"
+bucket         = "replace-with-available-bucket-name"
+retention_days = 30
+instance_type  = "t3.medium"
+db_class       = "db.t4g.micro"
+storage_gib    = 20
+backup_days    = 7
+final_snapshot = "replace-with-unique-final-snapshot-id"

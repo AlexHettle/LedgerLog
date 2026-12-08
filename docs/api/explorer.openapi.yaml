@@ -1,0 +1,311 @@
+openapi: 3.1.0
+info: {title: LedgerLog search and console, version: '1.0'}
+servers: [{url: /api/v1}]
+security: [{session: []}]
+paths:
+  /health:
+    get:
+      summary: Read local API readiness, including migrated storage and object store access
+      security: []
+      responses:
+        '200':
+          description: Dependencies are available
+          content:
+            application/json:
+              schema: {type: object, required: [status], properties: {status: {const: UP}}}
+        '503':
+          description: A required dependency is unavailable
+          content:
+            application/json:
+              schema: {type: object, required: [status], properties: {status: {type: string}}}
+  /logs:
+    parameters:
+      - {$ref: 'verification.openapi.yaml#/components/parameters/Organization'}
+    get:
+      summary: Search records in descending source time and UUID order
+      parameters:
+        - {name: application, in: query, schema: {type: string, maxLength: 256}, description: 'External application ID'}
+        - {name: stream, in: query, schema: {type: string, maxLength: 256}, description: 'External stream ID'}
+        - {name: event, in: query, schema: {type: string, maxLength: 256}, description: 'Exact event name'}
+        - {name: level, in: query, schema: {type: string, maxLength: 256}, description: 'Exact severity level'}
+        - {name: q, in: query, schema: {type: string, maxLength: 256}, description: 'Plain full-text query against event and indexed payload'}
+        - {name: integrity, in: query, schema: {type: string, maxLength: 256}, description: 'Last observation or NOT_VERIFIED'}
+        - {name: cursor, in: query, schema: {type: string, maxLength: 512}, description: 'Opaque continuation for the same organization and filters'}
+        - {name: from, in: query, schema: {type: string, format: date-time}, description: 'Inclusive source timestamp'}
+        - {name: to, in: query, schema: {type: string, format: date-time}, description: 'Exclusive source timestamp'}
+        - {name: payload, in: query, schema: {type: string, maxLength: 4096}, description: 'JSON object for containment'}
+        - {name: limit, in: query, schema: {type: integer, default: 100, minimum: 1, maximum: 500}, description: 'Records per page'}
+      responses:
+        '200':
+          description: Search records in descending source time and UUID order
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Page'}
+        default: {$ref: 'verification.openapi.yaml#/components/responses/Error'}
+  /logs/{id}:
+    parameters:
+      - {$ref: 'verification.openapi.yaml#/components/parameters/Organization'}
+      - {$ref: 'verification.openapi.yaml#/components/parameters/Id'}
+    get:
+      summary: Read signed bytes and up to five adjacent records
+      responses:
+        '200':
+          description: Read signed bytes and up to five adjacent records
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/RecordDetail'}
+        default: {$ref: 'verification.openapi.yaml#/components/responses/Error'}
+  /logs/{id}/verification:
+    parameters:
+      - {$ref: 'verification.openapi.yaml#/components/parameters/Organization'}
+      - {$ref: 'verification.openapi.yaml#/components/parameters/Id'}
+    get:
+      summary: Read up to 25 scans and findings and the nearest covering checkpoint
+      responses:
+        '200':
+          description: Read up to 25 scans and findings and the nearest covering checkpoint
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Evidence'}
+        default: {$ref: 'verification.openapi.yaml#/components/responses/Error'}
+  /analytics/overview:
+    parameters:
+      - {$ref: 'verification.openapi.yaml#/components/parameters/Organization'}
+    get:
+      summary: Read workspace totals and latest scan scope
+      responses:
+        '200':
+          description: Read workspace totals and latest scan scope
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Overview'}
+        default: {$ref: 'verification.openapi.yaml#/components/responses/Error'}
+  /analytics/ingestion:
+    parameters:
+      - {$ref: 'verification.openapi.yaml#/components/parameters/Organization'}
+    get:
+      summary: Read 24 hourly buckets and severity totals by ingestion time
+      responses:
+        '200':
+          description: Read 24 hourly buckets and severity totals by ingestion time
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Ingestion'}
+        default: {$ref: 'verification.openapi.yaml#/components/responses/Error'}
+  /analytics/integrity:
+    parameters:
+      - {$ref: 'verification.openapi.yaml#/components/parameters/Organization'}
+    get:
+      summary: Count findings by category and investigation status
+      responses:
+        '200':
+          description: Count findings by category and investigation status
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: '#/components/schemas/Group'}}
+        default: {$ref: 'verification.openapi.yaml#/components/responses/Error'}
+  /analytics/storage:
+    parameters:
+      - {$ref: 'verification.openapi.yaml#/components/parameters/Organization'}
+    get:
+      summary: Read total bytes of canonical bodies and signatures
+      responses:
+        '200':
+          description: Read total bytes of canonical bodies and signatures
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Storage'}
+        default: {$ref: 'verification.openapi.yaml#/components/responses/Error'}
+  /catalog/streams:
+    parameters:
+      - {$ref: 'verification.openapi.yaml#/components/parameters/Organization'}
+    get:
+      summary: Find up to 100 registered streams
+      parameters:
+        - {name: q, in: query, schema: {type: string, maxLength: 128}, description: 'Application or stream substring'}
+        - {name: offset, in: query, schema: {type: integer, minimum: 0, maximum: 1000000}, description: 'Catalog offset'}
+      responses:
+        '200':
+          description: Find up to 100 registered streams
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: '#/components/schemas/CatalogEntry'}}
+        default: {$ref: 'verification.openapi.yaml#/components/responses/Error'}
+  /verification/settings:
+    parameters:
+      - {$ref: 'verification.openapi.yaml#/components/parameters/Organization'}
+    get:
+      summary: Read organization scan intervals
+      responses:
+        '200':
+          description: Read organization scan intervals
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Schedule'}
+        default: {$ref: 'verification.openapi.yaml#/components/responses/Error'}
+    put:
+      summary: Set organization scan intervals as an administrator
+      parameters: [{$ref: 'verification.openapi.yaml#/components/parameters/Csrf'}]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: '#/components/schemas/Schedule'}}}
+      responses:
+        '200': {description: Saved schedule, content: {application/json: {schema: {$ref: '#/components/schemas/Schedule'}}}}
+        default: {$ref: 'verification.openapi.yaml#/components/responses/Error'}
+  /logs/live:
+    get:
+      summary: Subscribe to committed changes for one organization
+      parameters: [{name: organization, in: query, required: true, schema: {type: string}}]
+      responses:
+        '200':
+          description: Refresh notifications are coalesced. Refetch REST state after connecting or reconnecting.
+          content: {text/event-stream: {schema: {type: string}}}
+        default: {$ref: 'verification.openapi.yaml#/components/responses/Error'}
+components:
+  securitySchemes:
+    session: {type: apiKey, in: cookie, name: JSESSIONID}
+  schemas:
+    RecordSummary:
+      type: object
+      required: [id, organizationId, applicationId, streamId, streamPk, sequenceNo, sourceTime, ingestedAt, event, level, keyId, recordHash, previousHash, integrity, scanMs, fromSeq, boundarySeq]
+      properties:
+        id: {type: string, format: uuid}
+        organizationId: {type: string}
+        applicationId: {type: string}
+        streamId: {type: string}
+        streamPk: {type: string, format: uuid}
+        sequenceNo: {type: integer, format: int64}
+        sourceTime: {type: string, format: date-time}
+        ingestedAt: {type: string, format: date-time}
+        event: {type: string}
+        level: {type: string}
+        keyId: {type: string}
+        recordHash: {type: string}
+        previousHash: {type: string}
+        integrity: {type: string}
+        scanMs: {type: [integer, 'null']}
+        fromSeq: {type: [integer, 'null']}
+        boundarySeq: {type: [integer, 'null']}
+    Page:
+      type: object
+      required: [items, nextCursor]
+      properties:
+        items: {type: array, items: {$ref: '#/components/schemas/RecordSummary'}}
+        nextCursor: {type: [string, 'null']}
+    Neighbor:
+      type: object
+      required: [id, sequenceNo, event, recordHash, previousHash]
+      properties:
+        id: {type: string, format: uuid}
+        sequenceNo: {type: integer, format: int64}
+        event: {type: string}
+        recordHash: {type: string}
+        previousHash: {type: string}
+    RecordBytes:
+      type: object
+      required: [canonicalText, canonicalBase64, signature, projectedPayload, neighbors]
+      properties:
+        canonicalText: {type: string}
+        canonicalBase64: {type: string}
+        signature: {type: string}
+        projectedPayload: {type: string}
+        neighbors: {type: array, items: {$ref: '#/components/schemas/Neighbor'}}
+    RecordDetail:
+      allOf: [{$ref: '#/components/schemas/RecordSummary'}, {$ref: '#/components/schemas/RecordBytes'}]
+    Checkpoint:
+      type: object
+      required: [sequenceNo, recordHash, digest, registryVersion, registryDigest, objectKey, objectVersion]
+      properties:
+        sequenceNo: {type: integer, format: int64}
+        recordHash: {type: string}
+        digest: {type: string}
+        registryVersion: {type: integer, format: int64}
+        registryDigest: {type: string}
+        objectKey: {type: string}
+        objectVersion: {type: string}
+    Finding:
+      type: object
+      required: [id, category, sequenceNo, evidence, status, clearedMs]
+      properties:
+        id: {type: string, format: uuid}
+        category: {type: string}
+        sequenceNo: {type: [integer, 'null']}
+        evidence: {type: string}
+        status: {type: string}
+        clearedMs: {type: [integer, 'null']}
+    Scan:
+      allOf: [{$ref: 'verification.openapi.yaml#/components/schemas/Result'}, {type: object, required: [kind], properties: {kind: {type: string}}}]
+    Evidence:
+      type: object
+      required: [scans, checkpoints, violations]
+      properties:
+        scans: {type: array, items: {$ref: '#/components/schemas/Scan'}}
+        checkpoints: {type: array, items: {$ref: '#/components/schemas/Checkpoint'}}
+        violations: {type: array, items: {$ref: '#/components/schemas/Finding'}}
+    Latest:
+      type: object
+      required: [applicationId, streamId, kind, outcome, endMs, fromSeq, boundarySeq, checkedCount]
+      properties:
+        applicationId: {type: string}
+        streamId: {type: string}
+        kind: {type: string}
+        outcome: {type: string}
+        endMs: {type: integer, format: int64}
+        fromSeq: {type: integer, format: int64}
+        boundarySeq: {type: integer, format: int64}
+        checkedCount: {type: integer, format: int64}
+    Overview:
+      type: object
+      required: [records, activeApplications, streams, unresolved, openViolations, lastScan]
+      properties:
+        records: {type: integer, format: int64}
+        activeApplications: {type: integer, format: int64}
+        streams: {type: integer, format: int64}
+        unresolved: {type: integer, format: int64}
+        openViolations: {type: integer, format: int64}
+        lastScan: {oneOf: [{$ref: '#/components/schemas/Latest'}, {type: 'null'}]}
+    Hour:
+      type: object
+      required: [hour, records]
+      properties:
+        hour: {type: string, format: date-time}
+        records: {type: integer, format: int64}
+    Severity:
+      type: object
+      required: [level, records]
+      properties:
+        level: {type: string}
+        records: {type: integer, format: int64}
+    Ingestion:
+      type: object
+      required: [hours, severity]
+      properties:
+        hours: {type: array, items: {$ref: '#/components/schemas/Hour'}}
+        severity: {type: array, items: {$ref: '#/components/schemas/Severity'}}
+    Group:
+      type: object
+      required: [category, status, findings, cleared]
+      properties:
+        category: {type: string}
+        status: {type: string}
+        findings: {type: integer, format: int64}
+        cleared: {type: integer, format: int64}
+    Storage:
+      type: object
+      required: [evidenceBytes]
+      properties:
+        evidenceBytes: {type: integer, format: int64}
+    CatalogEntry:
+      type: object
+      required: [id, applicationId, streamId, sequenceNo]
+      properties:
+        id: {type: string, format: uuid}
+        applicationId: {type: string}
+        streamId: {type: string}
+        sequenceNo: {type: integer, format: int64}
+    Schedule:
+      type: object
+      required: [incrementalMs, fullMs]
+      properties:
+        incrementalMs: {type: integer, minimum: 60000, maximum: 86400000}
+        fullMs: {type: integer, minimum: 60000, maximum: 604800000}

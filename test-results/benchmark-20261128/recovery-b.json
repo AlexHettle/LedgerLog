@@ -1,0 +1,10 @@
+{
+  "jobId": "19cb4d7e-b06b-4a05-8408-78c79a59d99e",
+  "outcome": "VERIFIED",
+  "checkpointDigest": "51ce27400eeab0aceed6e5844112217c4f2e01c72de78555723cea479a8d36ee",
+  "attempts": 2,
+  "interruptedAtSequence": 128,
+  "secondsAfterInterrupt": 207.26276966299997,
+  "checked": 100000,
+  "workerMs": 187996
+}

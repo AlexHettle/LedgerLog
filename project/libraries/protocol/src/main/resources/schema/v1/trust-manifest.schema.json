@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Signed stream trust manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "organizationId",
+    "applicationId",
+    "streamId",
+    "keyId",
+    "timestamp",
+    "signature",
+    "type",
+    "version",
+    "previousVersion",
+    "previousHash",
+    "keys"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "organizationId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "applicationId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "streamId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "keyId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "timestamp": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "signature": {
+      "$ref": "common.schema.json#/$defs/signature"
+    },
+    "type": {
+      "const": "TRUST_MANIFEST"
+    },
+    "version": {
+      "$ref": "common.schema.json#/$defs/positive"
+    },
+    "previousVersion": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740990
+    },
+    "previousHash": {
+      "type": "string"
+    },
+    "keys": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "keyId",
+          "publicKey",
+          "fromSequence",
+          "throughSequence",
+          "revoked"
+        ],
+        "properties": {
+          "keyId": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "publicKey": {
+            "type": "string",
+            "contentEncoding": "base64"
+          },
+          "fromSequence": {
+            "$ref": "common.schema.json#/$defs/positive"
+          },
+          "throughSequence": {
+            "anyOf": [
+              {
+                "$ref": "common.schema.json#/$defs/positive"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "revoked": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "version": {
+        "const": 1
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "previousHash": {
+        "const": "GENESIS"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "previousHash": {
+        "$ref": "common.schema.json#/$defs/hash"
+      }
+    }
+  }
+}

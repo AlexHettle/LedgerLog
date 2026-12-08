@@ -1,0 +1,238 @@
+openapi: 3.1.0
+info:
+  title: LedgerLog verification and investigations
+  version: '1.0'
+servers: [{url: /api/v1}]
+security: [{session: []}]
+paths:
+  /verification/jobs:
+    parameters:
+      - {$ref: '#/components/parameters/Organization'}
+    get:
+      summary: List jobs in creation order
+      parameters: [{$ref: '#/components/parameters/Limit'}]
+      responses:
+        '200':
+          description: List jobs in creation order
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: '#/components/schemas/Job'}}
+        default: {$ref: '#/components/responses/Error'}
+    post:
+      summary: Queue a scan for one registered stream
+      parameters: [{$ref: '#/components/parameters/Csrf'}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Request'}
+      responses:
+        '202':
+          description: Queue a scan for one registered stream
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Queued'}
+        default: {$ref: '#/components/responses/Error'}
+  /verification/jobs/{id}:
+    parameters:
+      - {$ref: '#/components/parameters/Organization'}
+      - {$ref: '#/components/parameters/Id'}
+    get:
+      summary: Read job progress and its completed result
+      responses:
+        '200':
+          description: Read job progress and its completed result
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Detail'}
+        default: {$ref: '#/components/responses/Error'}
+  /verification/jobs/{id}/cancel:
+    parameters:
+      - {$ref: '#/components/parameters/Organization'}
+      - {$ref: '#/components/parameters/Id'}
+    post:
+      summary: Cancel a pending or running job
+      parameters: [{$ref: '#/components/parameters/Csrf'}]
+      responses:
+        '204':
+          description: Job cancelled
+        default: {$ref: '#/components/responses/Error'}
+  /streams/{id}/integrity:
+    parameters:
+      - {$ref: '#/components/parameters/Organization'}
+      - {$ref: '#/components/parameters/Id'}
+    get:
+      summary: Read outstanding findings and the last observed range
+      responses:
+        '200':
+          description: Read outstanding findings and the last observed range
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Integrity'}
+        default: {$ref: '#/components/responses/Error'}
+  /violations:
+    parameters:
+      - {$ref: '#/components/parameters/Organization'}
+    get:
+      summary: List observed integrity findings
+      parameters: [{$ref: '#/components/parameters/Limit'}]
+      responses:
+        '200':
+          description: List observed integrity findings
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: '#/components/schemas/Violation'}}
+        default: {$ref: '#/components/responses/Error'}
+  /violations/{id}:
+    parameters:
+      - {$ref: '#/components/parameters/Organization'}
+      - {$ref: '#/components/parameters/Id'}
+    get:
+      summary: Read evidence and investigation history
+      responses:
+        '200':
+          description: Read evidence and investigation history
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Incident'}
+        default: {$ref: '#/components/responses/Error'}
+    patch:
+      summary: Record an investigation status or note
+      parameters: [{$ref: '#/components/parameters/Csrf'}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Investigation'}
+      responses:
+        '200':
+          description: Record an investigation status or note
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Incident'}
+        default: {$ref: '#/components/responses/Error'}
+components:
+  responses:
+    Error:
+      description: Invalid request (400), missing session (401), insufficient permission (403), unknown scoped resource (404), or a job that finished before cancellation (409).
+      content:
+        application/json:
+          schema: {$ref: 'ingestion.openapi.yaml#/components/schemas/Problem'}
+  securitySchemes:
+    session: {type: apiKey, in: cookie, name: JSESSIONID}
+  parameters:
+    Organization: {name: X-Organization-Id, in: header, required: true, schema: {type: string}}
+    Csrf: {name: X-CSRF-TOKEN, in: header, required: true, schema: {type: string}}
+    Id: {name: id, in: path, required: true, schema: {type: string, format: uuid}}
+    Limit: {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 500, default: 100}}
+  schemas:
+    Kind: {type: string, enum: [INCREMENTAL, FULL]}
+    Status: {type: string, enum: [OPEN, ACKNOWLEDGED, INVESTIGATING, CLOSED]}
+    Outcome:
+      type: string
+      enum: [VERIFIED, INVALID_SIGNATURE, HASH_MISMATCH, BROKEN_CHAIN, MISSING_RECORD, UNKNOWN_KEY, UNAUTHORIZED_KEY, PROJECTION_MISMATCH, INVALID_EVIDENCE, CHECKPOINT_MISMATCH, INCONCLUSIVE]
+    Id: {type: string, format: uuid}
+    Integer: {type: integer, format: int64}
+    OptionalInteger: {type: [integer, 'null'], format: int64}
+    OptionalText: {type: [string, 'null']}
+    Request:
+      type: object
+      additionalProperties: false
+      required: [streamId, kind]
+      properties:
+        streamId: {$ref: '#/components/schemas/Id'}
+        kind: {$ref: '#/components/schemas/Kind'}
+    Queued:
+      type: object
+      properties:
+        id: {$ref: '#/components/schemas/Id'}
+    Scope:
+      type: object
+      properties:
+        organizationId: {type: string}
+        applicationId: {type: string}
+        streamId: {type: string}
+    Job:
+      type: object
+      properties:
+        id: {$ref: '#/components/schemas/Id'}
+        organizationId: {type: string}
+        applicationId: {type: string}
+        streamId: {type: string}
+        kind: {$ref: '#/components/schemas/Kind'}
+        state: {type: string, enum: [PENDING, RUNNING, RETRYING, COMPLETED, FAILED, CANCELLED]}
+        createdMs: {$ref: '#/components/schemas/Integer'}
+        dueMs: {$ref: '#/components/schemas/Integer'}
+        attempts: {type: integer}
+        progressSeq: {$ref: '#/components/schemas/Integer'}
+        leaseMs: {$ref: '#/components/schemas/OptionalInteger'}
+        lastError: {$ref: '#/components/schemas/OptionalText'}
+    Result:
+      type: object
+      properties:
+        jobId: {$ref: '#/components/schemas/Id'}
+        outcome: {$ref: '#/components/schemas/Outcome'}
+        startMs: {$ref: '#/components/schemas/Integer'}
+        endMs: {$ref: '#/components/schemas/Integer'}
+        fromSeq: {$ref: '#/components/schemas/Integer'}
+        boundarySeq: {$ref: '#/components/schemas/Integer'}
+        checkedCount: {$ref: '#/components/schemas/Integer'}
+        revokedCount: {$ref: '#/components/schemas/Integer'}
+        failureSeq: {$ref: '#/components/schemas/OptionalInteger'}
+        recordId: {type: [string, 'null'], format: uuid}
+        evidence: {type: string}
+        registryVersion: {$ref: '#/components/schemas/OptionalInteger'}
+        registryDigest: {$ref: '#/components/schemas/OptionalText'}
+        checkpointDigest: {$ref: '#/components/schemas/OptionalText'}
+    Detail:
+      allOf:
+        - {$ref: '#/components/schemas/Job'}
+        - type: object
+          properties:
+            result: {oneOf: [{$ref: '#/components/schemas/Result'}, {type: 'null'}]}
+    LastScan:
+      allOf:
+        - {$ref: '#/components/schemas/Result'}
+        - {type: object, properties: {kind: {$ref: '#/components/schemas/Kind'}}}
+    Integrity:
+      type: object
+      properties:
+        scope: {$ref: '#/components/schemas/Scope'}
+        outcome: {type: string, description: Newest unresolved category or last scan outcome or NOT_VERIFIED}
+        unresolvedCount: {$ref: '#/components/schemas/Integer'}
+        lastScan: {oneOf: [{$ref: '#/components/schemas/LastScan'}, {type: 'null'}]}
+    Violation:
+      type: object
+      properties:
+        id: {$ref: '#/components/schemas/Id'}
+        organizationId: {type: string}
+        applicationId: {type: string}
+        streamId: {type: string}
+        category: {type: string}
+        severity: {type: string, enum: [WARNING, CRITICAL]}
+        sequenceNo: {$ref: '#/components/schemas/OptionalInteger'}
+        recordId: {type: [string, 'null'], format: uuid}
+        evidence: {type: string}
+        firstMs: {$ref: '#/components/schemas/Integer'}
+        lastMs: {$ref: '#/components/schemas/Integer'}
+        observations: {$ref: '#/components/schemas/Integer'}
+        clearedMs: {$ref: '#/components/schemas/OptionalInteger'}
+        status: {$ref: '#/components/schemas/Status'}
+    History:
+      type: object
+      properties:
+        changedMs: {$ref: '#/components/schemas/Integer'}
+        username: {type: string}
+        status: {$ref: '#/components/schemas/Status'}
+        note: {type: string}
+    Incident:
+      allOf:
+        - {$ref: '#/components/schemas/Violation'}
+        - {type: object, properties: {history: {type: array, items: {$ref: '#/components/schemas/History'}}}}
+    Investigation:
+      type: object
+      additionalProperties: false
+      anyOf: [{required: [status]}, {required: [note]}]
+      properties:
+        status: {$ref: '#/components/schemas/Status'}
+        note: {type: string, maxLength: 2048}

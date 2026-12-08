@@ -1,0 +1,48 @@
+name: ledgerlog
+services:
+  credentials-init:
+    extends: {file: compose.services.yaml, service: credentials-init}
+  postgres:
+    extends: {file: compose.services.yaml, service: postgres}
+  minio:
+    extends: {file: compose.services.yaml, service: minio}
+  storage-init:
+    extends: {file: compose.services.yaml, service: storage-init}
+  migrate:
+    extends: {file: compose.services.yaml, service: migrate}
+  api:
+    extends: {file: compose.services.yaml, service: api}
+  worker:
+    extends: {file: compose.services.yaml, service: worker}
+  frontend:
+    extends: {file: compose.services.yaml, service: frontend}
+    ports: ["127.0.0.1:${LEDGERLOG_PORT:-8080}:8080"]
+  demo:
+    profiles: ["demo"]
+    build: {context: ., dockerfile: demo/Dockerfile}
+    depends_on:
+      frontend: {condition: service_healthy}
+    environment:
+      DEMO_ENDPOINT: http://frontend:8080/api/v1/logs
+      DEMO_APPLICATION: ${DEMO_APPLICATION:-demo-payments}
+      DEMO_STREAMS: ${DEMO_STREAMS:-transactions}
+      DEMO_RATE: ${DEMO_RATE:-1}
+      DEMO_EVENTS: ${DEMO_EVENTS:-0}
+    volumes:
+      - demo-state:/state
+volumes:
+  archive-witness: {}
+  s3-worker: {}
+  checkpoint: {}
+  witness: {}
+  demo-state: {}
+  db-owner: {}
+  db-runtime: {}
+  s3-owner: {}
+  s3-runtime: {}
+  pgdata: {}
+  objects: {}
+  registry: {}
+  registry-root: {}
+  bootstrap: {}
+  s3-registration: {}

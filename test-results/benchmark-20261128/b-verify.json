@@ -1,0 +1,40 @@
+{
+  "label": "b",
+  "mode": "verify",
+  "durationMs": 162468.32399,
+  "metrics": {
+    "invalid_results": {
+      "count": 0,
+      "rate": 0
+    },
+    "verify_records": {
+      "count": 100000,
+      "rate": 615.5045952597816
+    },
+    "worker_ms": {
+      "max": 161202,
+      "count": 1,
+      "med": 161202,
+      "p(95)": 161202,
+      "p(99)": 161202
+    },
+    "verify_ms": {
+      "p(99)": 162260,
+      "max": 162260,
+      "count": 1,
+      "med": 162260,
+      "p(95)": 162260
+    },
+    "iterations": {
+      "rate": 0.006155045952597815,
+      "count": 1
+    },
+    "iteration_duration": {
+      "max": 162260.922715,
+      "count": 1,
+      "med": 162260.922715,
+      "p(95)": 162260.922715,
+      "p(99)": 162260.922715
+    }
+  }
+}

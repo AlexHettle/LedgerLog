@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Signed record v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "organizationId",
+    "applicationId",
+    "streamId",
+    "keyId",
+    "timestamp",
+    "signature",
+    "id",
+    "sequence",
+    "level",
+    "event",
+    "payload",
+    "previousHash",
+    "hash"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "organizationId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "applicationId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "streamId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "keyId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "timestamp": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "signature": {
+      "$ref": "common.schema.json#/$defs/signature"
+    },
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}$"
+    },
+    "sequence": {
+      "$ref": "common.schema.json#/$defs/positive"
+    },
+    "level": {
+      "enum": [
+        "TRACE",
+        "DEBUG",
+        "INFO",
+        "WARN",
+        "ERROR",
+        "FATAL"
+      ]
+    },
+    "event": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "payload": {
+      "type": "object"
+    },
+    "previousHash": {
+      "type": "string"
+    },
+    "hash": {
+      "$ref": "common.schema.json#/$defs/hash"
+    }
+  },
+  "if": {
+    "properties": {
+      "sequence": {
+        "const": 1
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "previousHash": {
+        "const": "GENESIS"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "previousHash": {
+        "$ref": "common.schema.json#/$defs/hash"
+      }
+    }
+  }
+}

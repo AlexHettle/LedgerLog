@@ -1,0 +1,73 @@
+name: ledgerlog-test
+services:
+  credentials-init:
+    extends: {file: compose.services.yaml, service: credentials-init}
+  postgres:
+    extends: {file: compose.services.yaml, service: postgres}
+  minio:
+    extends: {file: compose.services.yaml, service: minio}
+  storage-init:
+    extends: {file: compose.services.yaml, service: storage-init}
+  migrate:
+    extends: {file: compose.services.yaml, service: migrate}
+  api:
+    extends: {file: compose.services.yaml, service: api}
+  worker:
+    extends: {file: compose.services.yaml, service: worker}
+    entrypoint: ["/bin/sh", "/test-worker.sh"]
+    environment:
+      VERIFICATION_LEASE_SECONDS: "15"
+      VERIFICATION_RENEW_MS: "3000"
+    volumes:
+      - ./tests/runner/test-worker.sh:/test-worker.sh:ro
+      - worker-control:/run/test-control
+  frontend:
+    extends: {file: compose.services.yaml, service: frontend}
+  registration-db:
+    image: postgres:17.9-bookworm
+    environment:
+      POSTGRES_USER: fixture
+      POSTGRES_PASSWORD: registration-fixture-only
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "fixture", "-d", "postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  test-suite:
+    build:
+      context: .
+      dockerfile: tests/runner/Dockerfile
+    depends_on:
+      registration-db: {condition: service_healthy}
+      frontend: {condition: service_healthy}
+      worker: {condition: service_healthy}
+    environment:
+      LEDGERLOG_COMPOSE_REGISTRATION_DB: "1"
+    volumes:
+      - ../test-results:/reports
+      - db-owner:/run/test-db:ro
+      - worker-control:/run/test-control
+      - bootstrap:/run/test-bootstrap:ro
+      - registry-root:/run/test-root:ro
+      - archive-witness:/run/test-archive-receipts:ro
+      - s3-runtime:/run/test-reader:ro
+networks:
+  default: {internal: true}
+volumes:
+  archive-witness: {name: "${COMPOSE_PROJECT_NAME}_test_archive-witness"}
+  worker-control: {name: "${COMPOSE_PROJECT_NAME}_test_worker-control"}
+  s3-worker: {name: "${COMPOSE_PROJECT_NAME}_test_s3-worker"}
+  checkpoint: {name: "${COMPOSE_PROJECT_NAME}_test_checkpoint"}
+  witness: {name: "${COMPOSE_PROJECT_NAME}_test_witness"}
+  db-owner: {name: "${COMPOSE_PROJECT_NAME}_test_db-owner"}
+  db-runtime: {name: "${COMPOSE_PROJECT_NAME}_test_db-runtime"}
+  s3-owner: {name: "${COMPOSE_PROJECT_NAME}_test_s3-owner"}
+  s3-runtime: {name: "${COMPOSE_PROJECT_NAME}_test_s3-runtime"}
+  pgdata: {name: "${COMPOSE_PROJECT_NAME}_test_pgdata"}
+  objects: {name: "${COMPOSE_PROJECT_NAME}_test_objects"}
+  registry: {name: "${COMPOSE_PROJECT_NAME}_test_registry"}
+  registry-root: {name: "${COMPOSE_PROJECT_NAME}_test_registry-root"}
+  bootstrap: {name: "${COMPOSE_PROJECT_NAME}_test_bootstrap"}
+  s3-registration: {name: "${COMPOSE_PROJECT_NAME}_test_s3-registration"}

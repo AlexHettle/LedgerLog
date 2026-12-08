@@ -1,0 +1,12 @@
+services:
+  worker:
+    environment:
+      VERIFICATION_SCHEDULER_MS: "2000"
+      VERIFICATION_FULL_MS: "12000"
+  demo-browser:
+    build: {context: ., dockerfile: tests/runner/Dockerfile}
+    volumes:
+      - ./demo/release-browser.cjs:/suite/frontend/release-browser.cjs:ro
+      - bootstrap:/run/test-bootstrap:ro
+      - ${LEDGERLOG_DEMO_OUTPUT:?set by the release walkthrough}:/evidence
+    entrypoint: [node, /suite/frontend/release-browser.cjs]

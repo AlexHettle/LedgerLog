@@ -1,0 +1,53 @@
+# Use only with compose.test.yaml and a new ledgerlog-bench-* project.
+services:
+  postgres:
+    command: ["postgres", "-c", "shared_preload_libraries=pg_stat_statements", "-c", "track_io_timing=on"]
+  api:
+    volumes:
+      - bench-jvm:/tmp
+    environment:
+      DB_URL: "jdbc:postgresql://postgres:5432/ledgerlog?connectTimeout=3&socketTimeout=5&ApplicationName=ledgerlog-bench-api&reWriteBatchedInserts=${BENCH_REWRITE:-false}"
+  worker:
+    environment:
+      VERIFICATION_SCHEDULER_MS: "86400000"
+  fixtures:
+    build:
+      context: ./benchmarks
+      dockerfile: Dockerfile
+    volumes:
+      - ./benchmarks:/bench:ro
+      - ./backend/src/main/java/io/ledgerlog/registration/LogExplorer.java:/bench-source/LogExplorer.java:ro
+      - bench-state:/state
+      - bench-jvm:/profile:ro
+      - db-owner:/run/db:ro
+      - bootstrap:/run/bootstrap:ro
+      - worker-control:/run/test-control
+      - ${BENCH_REPORTS:-../test-results/benchmark}:/reports
+    entrypoint: ["node", "/bench/fixtures.mjs"]
+    command: ["serve"]
+    depends_on:
+      frontend: {condition: service_healthy}
+  k6:
+    image: grafana/k6:1.4.2
+    user: "${BENCH_K6_USER:-12345:12345}"
+    volumes:
+      - ./benchmarks:/bench:ro
+      - bench-state:/state:ro
+      - bootstrap:/run/bootstrap:ro
+      - ${BENCH_REPORTS:-../test-results/benchmark}:/reports
+    environment:
+      K6_NO_USAGE_REPORT: "true"
+    depends_on:
+      fixtures: {condition: service_started}
+  profiler:
+    image: maven:3.9.11-eclipse-temurin-21
+    pid: service:api
+    network_mode: none
+    user: "10001:10001"
+    volumes:
+      - bench-jvm:/tmp
+    entrypoint: ["jcmd", "1"]
+volumes:
+  bench-state: {}
+  bench-jvm: {}
+

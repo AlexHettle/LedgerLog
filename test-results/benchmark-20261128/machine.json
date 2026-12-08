@@ -1,0 +1,9 @@
+{
+  "project": "ledgerlog-bench-m8-1128",
+  "timestamp": "2026-11-29T03:51:29.2465130Z",
+  "docker": "29.9.3 / Docker Desktop / 14 logical CPUs / 16483942400 bytes",
+  "compose": "5.7.1",
+  "os": "Microsoft Windows 10.0.26200",
+  "processor": "Intel(R) Core(TM) Ultra 5 235U",
+  "hostMemoryBytes": 33777467392
+}

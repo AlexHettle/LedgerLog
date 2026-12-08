@@ -1,0 +1,84 @@
+name: ledgerlog-aws
+x-backend: &backend
+  image: ledgerlog-backend:${DEPLOY_TAG:?select a tested image tag}
+  platform: linux/amd64
+  pull_policy: never
+  mem_limit: 512m
+  stop_grace_period: 30s
+
+x-database: &database
+  DB_URL: "jdbc:postgresql://${DB_HOST:?supply the RDS hostname}:5432/ledgerlog?sslmode=verify-full&sslrootcert=/run/ca/rds.pem&connectTimeout=5&reWriteBatchedInserts=true"
+
+x-runtime-env: &runtime-env
+  <<: *database
+  DB_USER: ledgerlog_app
+  STORAGE_AUTH_MODE: instance-role
+  S3_REGION: ${AWS_REGION:?supply region}
+  S3_BUCKET: ${TRUST_BUCKET:?supply protected bucket}
+
+x-runtime: &runtime
+  <<: *backend
+  restart: unless-stopped
+  depends_on:
+    migrate: {condition: service_completed_successfully}
+  healthcheck:
+    test: ["CMD", "curl", "-fsS", "--max-time", "8", "http://127.0.0.1:8080/api/v1/health"]
+    interval: 15s
+    timeout: 10s
+    start_period: 30s
+    retries: 6
+
+services:
+  migrate:
+    <<: *backend
+    environment:
+      <<: *database
+      SPRING_PROFILES_ACTIVE: migrate
+      DB_USER: ledgerlog_owner
+    volumes:
+      - /etc/ledgerlog/owner:/run/db:ro
+      - /etc/ledgerlog/ca:/run/ca:ro
+      - /etc/ledgerlog/bootstrap:/run/bootstrap:ro
+      - /var/lib/ledgerlog/registry:/run/registry
+      - /var/lib/ledgerlog/pins:/run/registry-root
+      - /var/lib/ledgerlog/checkpoint:/run/checkpoint
+      - /var/lib/ledgerlog/witness:/run/witness
+  api:
+    <<: *runtime
+    environment:
+      <<: *runtime-env
+      SPRING_PROFILES_ACTIVE: api
+      SERVER_SERVLET_SESSION_COOKIE_SECURE: "true"
+      SERVER_FORWARD_HEADERS_STRATEGY: framework
+    volumes:
+      - /etc/ledgerlog/runtime:/run/db:ro
+      - /etc/ledgerlog/ca:/run/ca:ro
+      - /var/lib/ledgerlog/registry:/run/registry:ro
+      - /var/lib/ledgerlog/pins:/run/registry-root:ro
+  worker:
+    <<: *runtime
+    environment:
+      <<: *runtime-env
+      SPRING_PROFILES_ACTIVE: worker
+    volumes:
+      - /etc/ledgerlog/runtime:/run/db:ro
+      - /etc/ledgerlog/ca:/run/ca:ro
+      - /var/lib/ledgerlog/checkpoint:/run/checkpoint:ro
+      - /var/lib/ledgerlog/pins:/run/registry-root:ro
+      - /var/lib/ledgerlog/witness:/run/witness
+  frontend:
+    image: ledgerlog-frontend:${DEPLOY_TAG:?select a tested image tag}
+    platform: linux/amd64
+    pull_policy: never
+    restart: unless-stopped
+    depends_on:
+      api: {condition: service_healthy}
+    ports: ["443:8443"]
+    volumes:
+      - ./https.conf:/etc/nginx/conf.d/default.conf:ro
+      - /etc/ledgerlog/tls:/run/tls:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8081/ready"]
+      interval: 15s
+      timeout: 8s
+      retries: 6

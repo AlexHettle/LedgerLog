@@ -1,0 +1,91 @@
+openapi: 3.1.0
+info: {title: LedgerLog local archives, version: '1.0'}
+servers: [{url: /api/v1}]
+security: [{session: []}]
+paths:
+  /archives:
+    parameters: [{$ref: '#/components/parameters/Org'}]
+    get:
+      summary: List archive segments for the session organization
+      responses:
+        '200':
+          description: Catalog in stream and sequence order
+          content: {application/json: {schema: {type: array, items: {$ref: '#/components/schemas/Segment'}}}}
+    post:
+      summary: Create or retrieve a contiguous checkpointed segment as operator or administrator
+      parameters: [{$ref: '#/components/parameters/Csrf'}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [streamId, firstSequence, lastSequence]
+              properties:
+                streamId: {type: string, format: uuid}
+                firstSequence: {type: integer, minimum: 1}
+                lastSequence: {type: integer, minimum: 1}
+                eligibleAfterMs: {type: [integer, 'null'], minimum: 0, description: Default null retains hot rows}
+      responses:
+        '200': {$ref: '#/components/responses/One'}
+        '409': {description: Noncontiguous range, missing checkpoint or conflicting policy}
+        '413': {description: Segment exceeds size limit}
+        '422': {$ref: '#/components/responses/Mismatch'}
+        '503': {description: Storage unavailable}
+  /archives/{id}:
+    parameters: [{$ref: '#/components/parameters/Org'}, {$ref: '#/components/parameters/Id'}]
+    get:
+      summary: Read archive metadata
+      responses: {'200': {$ref: '#/components/responses/One'}, '404': {description: Unknown archive in organization}}
+  /archives/{id}/verify:
+    parameters: [{$ref: '#/components/parameters/Org'}, {$ref: '#/components/parameters/Id'}]
+    post:
+      summary: Verify the exact object version and storage boundaries as an operator
+      parameters: [{$ref: '#/components/parameters/Csrf'}]
+      responses:
+        '200':
+          description: Fresh verification result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  outcome: {const: VERIFIED}
+                  firstSequence: {type: integer}
+                  lastSequence: {type: integer}
+                  eligibleForRemoval: {type: boolean}
+        '422': {$ref: '#/components/responses/Mismatch'}
+        '503': {description: Storage unavailable}
+  /exports:
+    parameters: [{$ref: '#/components/parameters/Org'}]
+    post:
+      summary: Recheck and export one segment for an authorized organization member
+      parameters: [{$ref: '#/components/parameters/Csrf'}]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {type: object, required: [archiveId], properties: {archiveId: {type: string, format: uuid}}}}}
+      responses:
+        '200': {description: Portable v1 ZIP, content: {application/zip: {schema: {type: string, format: binary}}}}
+        '422': {$ref: '#/components/responses/Mismatch'}
+        '503': {description: Storage unavailable}
+components:
+  securitySchemes: {session: {type: apiKey, in: cookie, name: JSESSIONID}}
+  parameters:
+    Id: {name: id, in: path, required: true, schema: {type: string, format: uuid}}
+    Org: {name: X-Organization-Id, in: header, required: true, schema: {type: string}}
+    Csrf: {$ref: 'registration.openapi.yaml#/components/parameters/Csrf'}
+  responses:
+    One: {description: Catalog entry, content: {application/json: {schema: {$ref: '#/components/schemas/Segment'}}}}
+    Mismatch: {description: Retained evidence is missing or disagrees with the signed history}
+  schemas:
+    Segment:
+      type: object
+      properties:
+        id: {type: string, format: uuid}
+        streamPk: {type: string, format: uuid}
+        firstSequence: {type: integer}
+        lastSequence: {type: integer}
+        objectKey: {type: string}
+        objectVersion: {type: string}
+        archiveDigest: {type: string}
+        eligibleAfterMs: {type: [integer, 'null']}
